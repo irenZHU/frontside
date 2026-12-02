@@ -223,12 +223,12 @@ const SITE_MENU = [
     {
       "title": "Проекты",
       "href": "projects.html",
-      "items": [
-        {
-          "t": "География проектов",
-          "href": "project-geography.html"
-        }
-      ]
+      "mobileLink": true
+    },
+    {
+      "title": "География проектов",
+      "href": "project-geography.html",
+      "mobileLink": true
     },
     {
       "title": "Документы",
