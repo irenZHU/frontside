@@ -266,7 +266,7 @@ function openPreview(project, marker) {
   if (map) map.panTo(project.coordinates, { animate: false });
   else yandexMap.setCenter(project.coordinates, undefined, { duration: 0 });
   close.focus({ preventScroll: true });
-  if (!desktop.matches) preview.scrollIntoView({ block: 'nearest' });
+  if (!desktop.matches) preview.scrollIntoView({ block: 'start' });
 }
 
 function showCluster(members, marker) {
@@ -293,7 +293,7 @@ function showCluster(members, marker) {
   resizeMap();
   if (marker) map.panTo(marker.getLatLng(), { animate: false });
   close.focus({ preventScroll: true });
-  if (!desktop.matches) preview.scrollIntoView({ block: 'nearest' });
+  if (!desktop.matches) preview.scrollIntoView({ block: 'start' });
 }
 
 function renderMarkers() {

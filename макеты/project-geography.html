@@ -51,7 +51,7 @@
 
       <div class="geography-toolbar">
         <form id="geography-filters" class="geography-filters" aria-label="Фильтр проектов">
-          <div class="geography-field category-form__field geography-select geography-place">
+          <div class="geography-field category-form__field geography-select">
             <input id="geography-place" type="text" role="combobox" aria-label="Введите город или регион" aria-autocomplete="list" aria-expanded="false" aria-controls="geography-places" disabled autocomplete="off" spellcheck="false" placeholder="Введите город или регион">
             <button id="geography-place-toggle" class="geography-select__toggle" type="button" tabindex="-1" aria-label="Показать города и регионы" aria-controls="geography-places" aria-expanded="false" disabled></button>
             <div id="geography-places" class="geography-options" role="listbox" aria-label="Города и регионы" hidden></div>
@@ -87,8 +87,8 @@
       </div>
 
       <section id="geography-map-view" class="geography-map-view" aria-label="Карта проектов" hidden>
-        <div id="geography-map" class="geography-map" aria-label="Интерактивная карта реализованных проектов"></div>
         <aside id="geography-preview" class="geography-preview" aria-label="Выбранный объект" hidden></aside>
+        <div id="geography-map" class="geography-map" aria-label="Интерактивная карта реализованных проектов"></div>
       </section>
       <p id="geography-map-error" class="geography-message" role="status" hidden>Карта недоступна. Открыты карточки проектов.</p>
 
