@@ -1,0 +1,3432 @@
+[
+  {
+    "id": "508",
+    "title": "Паркинг Янино",
+    "type": "Инфраструктурные объекты",
+    "coordinates": [
+      59.952051,
+      30.577458
+    ],
+    "address": "Ленинградская обл., Всеволожский район, Заневское городское поселение, Янино-1",
+    "location": "Янино-1, Ленинградская область",
+    "places": [
+      "Янино-1",
+      "Ленинградская область",
+      "Янино"
+    ],
+    "systems": [
+      "FRONTTOP",
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/infrastrukturnye-obekty/parking-yanino/",
+    "image": "img/transport/parking-yanino-0.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "507",
+    "title": "ТЦ Радиус",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.830961,
+      37.294979
+    ],
+    "address": "Московская обл., г. Красногорск, ул. Успенская улица, 24А",
+    "location": "Красногорск, Московская область",
+    "places": [
+      "Красногорск",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTTOP",
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tts-radius/",
+    "image": "img/commercial/tts-radius.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "506",
+    "title": "ТЦ Формула X",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.576874,
+      37.697145
+    ],
+    "address": "Московская обл., г.о. Ленинский, д. Ближние Прудищи, вл.1 с.1",
+    "location": "Ближние Прудищи, Московская область",
+    "places": [
+      "Ближние Прудищи",
+      "Московская область"
+    ],
+    "systems": [
+      "Qbiss One"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tts-formula-x/",
+    "image": "img/commercial/tts-formula-x.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          "Модульная фасадная система Qbiss One"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "351",
+    "title": "Бизнес-центр НЕБО 2",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.643231,
+      37.400441
+    ],
+    "address": "Москва, ул. Авиаторов 3Б",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/biznes-tsentr-nebo-2/",
+    "image": "img/public/biznes-tsentr-nebo-2-project.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "286",
+    "title": "Молл «Апорт EAST» и аквапарк «САН-РЕМО»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      43.315001,
+      77.024113
+    ],
+    "address": "Кульджинский тракт, 106, Алматы",
+    "location": "Алматы, Казахстан",
+    "places": [
+      "Алматы",
+      "Казахстан"
+    ],
+    "systems": [
+      "FRONTTOP",
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/aport-east-i-akvapark-san-remo/",
+    "image": "img/commercial/aport-east-i-akvapark-san-remo.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      },
+      {
+        "label": "Монтажная компания",
+        "parts": [
+          "ARMEX"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "285",
+    "title": "Центр Художественной и Эстетической Гимнастики",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.740769,
+      60.55679
+    ],
+    "address": "г. Екатеринбург, Лучистая ул.,16",
+    "location": "Екатеринбург, Свердловская область",
+    "places": [
+      "Екатеринбург",
+      "Свердловская область"
+    ],
+    "systems": [
+      "FRONTTOP",
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tsentr-khudozhestvennoy-i-esteticheskoy-gimnastiki/",
+    "image": "img/sports/tsentr-khudozhestvennoy-i-esteticheskoy-gimnastiki.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "284",
+    "title": "Торговый центр «АТЛАНТ»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.017884,
+      39.963369
+    ],
+    "address": "Владимирская обл., Лакинск, просп. Ленина, 69",
+    "location": "Лакинск, Владимирская область",
+    "places": [
+      "Лакинск",
+      "Владимирская область"
+    ],
+    "systems": [
+      "UNIQUE",
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/torgovyy-tsentr-atlant/",
+    "image": "img/commercial/torgovyy-tsentr-atlant.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "282",
+    "title": "НПК «ВМПАВТО»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      59.896188,
+      30.254989
+    ],
+    "address": "г. Санкт-Петербург, ул. Промышленная, д.40а",
+    "location": "Санкт-Петербург",
+    "places": [
+      "Санкт-Петербург"
+    ],
+    "systems": [
+      "UNIQUE",
+      "FRONTBASE WP Aesthetic"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/npk-vmpavto/",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/frontbase-wp-unique/"
+          },
+          ", ",
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP Aesthetic",
+            "href": "https://frontside.ru/catalog/frontbase-wp-aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "281",
+    "title": "Спортивный комплекс «Территория Спорта»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      59.835202,
+      30.405466
+    ],
+    "address": "г. Санкт-Петербург, ул. Ярослава Гашека, 19",
+    "location": "Санкт-Петербург",
+    "places": [
+      "Санкт-Петербург"
+    ],
+    "systems": [
+      "FRONTTOP"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/sportivnyy-kompleks-territoriya-sporta/",
+    "image": "img/sports/sportivnyy-kompleks-territoriya-sporta.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "280",
+    "title": "Магазин-кафе «Малинка»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.715934,
+      40.665754
+    ],
+    "address": "Ивановская обл., д. Синяя Осока, ул. Школьная, 4а",
+    "location": "Синяя Осока, Ивановская область",
+    "places": [
+      "Синяя Осока",
+      "Ивановская область"
+    ],
+    "systems": [
+      "UNIQUE",
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/magazin-kafe-malinka/",
+    "image": "img/commercial/magazin-kafe-malinka.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "258",
+    "title": "Теннисный центр",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.707383,
+      37.740126
+    ],
+    "address": "г. Москва, Волгоградский пр-т",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "FRONTTOP"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tennisnij-tsentr/",
+    "image": "img/sports/tennisnij-tsentr.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "257",
+    "title": "Магазин торговой сети «ДА!»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.739123,
+      38.041514
+    ],
+    "address": "Загородная улица, 20с2, Балашиха, Московская область",
+    "location": "Балашиха, Московская область",
+    "places": [
+      "Балашиха",
+      "Московская область"
+    ],
+    "systems": [
+      "UNIQUE",
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/magazin-torgovoy-seti-da-/",
+    "image": "img/commercial/magazin-torgovoy-seti-da-.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "255",
+    "title": "ТРК «Звезда»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.807136,
+      37.542552
+    ],
+    "address": "Кочновский проезд, 5с2, Москва",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "FRONTTOP",
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/trk-zvezda/",
+    "image": "img/commercial/trk-zvezda.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "254",
+    "title": "Торговый центр в Островцах",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.602937,
+      37.981435
+    ],
+    "address": "Московская обл., г.о. Люберцы, мкр. Новые Островцы, Баулинская улица, 3А",
+    "location": "Островцы, Московская область",
+    "places": [
+      "Островцы",
+      "Московская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/torgovyy-tsentr-v-ostrovtsakh/",
+    "image": "img/commercial/torgovyy-tsentr-v-ostrovtsakh.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "250",
+    "title": "«Феникс Контакт РУС»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.708671,
+      37.365709
+    ],
+    "address": "улица Алессандро Вольта, 1с1, Инновационный центр Сколково, Москва",
+    "location": "Москва",
+    "places": [
+      "Москва",
+      "Сколково"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/feniks-kontakt-rus/",
+    "image": "img/public/feniks-kontakt-rus-project.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "246",
+    "title": "Свердловский Экспериментальный Механический Завод",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      56.888857,
+      60.509732
+    ],
+    "address": "Ангарская улица, 83А, Екатеринбург, Свердловская область",
+    "location": "Екатеринбург, Свердловская область",
+    "places": [
+      "Екатеринбург",
+      "Свердловская область"
+    ],
+    "systems": [
+      "FRONTTOP",
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/sverdlovskiy-eksperimentalnyy-mekhanicheskiy-zavod/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "1 500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/frontbase-wp-unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "233",
+    "title": "ФОК Центр борьбы",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.843732,
+      55.407584
+    ],
+    "address": "село Бураево, Республика Башкортостан",
+    "location": "Бураево, Республика Башкортостан",
+    "places": [
+      "Бураево",
+      "Республика Башкортостан"
+    ],
+    "systems": [
+      "FRONTTOP"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/fok-tsentr-borby/",
+    "image": "img/sports/fok-tsentr-borby.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "1500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "231",
+    "title": "Выставочные павильоны «Пакгаузы»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.335022,
+      43.974712
+    ],
+    "address": "г. Нижний Новгород, ул. Стрелка, д.21, лит. Ж, И",
+    "location": "Нижний Новгород, Нижегородская область",
+    "places": [
+      "Нижний Новгород",
+      "Нижегородская область"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/pakgauzy/",
+    "image": "img/engineering/pakgauzy-0.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "230",
+    "title": "СТО «Приволжье»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.306288,
+      43.560503
+    ],
+    "address": "г. Дзержинск, Московское ш., д. 46",
+    "location": "Дзержинск, Нижегородская область",
+    "places": [
+      "Дзержинск",
+      "Нижегородская область"
+    ],
+    "systems": [
+      "UNIQUE",
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/dts-man/",
+    "image": "img/commercial/dts-man.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "229",
+    "title": "Магазин «Автосвет»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.238225,
+      41.998391
+    ],
+    "address": "Владимирская обл., д. Коурково, ул. Шоссейная, д. 1А",
+    "location": "Коурково, Владимирская область",
+    "places": [
+      "Коурково",
+      "Владимирская область"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/magazin-avtosvet/",
+    "image": "img/commercial/magazin-avtosvet.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "228",
+    "title": "ТК «Приволжье-Транс»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.306208,
+      43.562344
+    ],
+    "address": "г. Дзержинск, Московское ш., 391-й км, д. 6А",
+    "location": "Дзержинск, Нижегородская область",
+    "places": [
+      "Дзержинск",
+      "Нижегородская область"
+    ],
+    "systems": [
+      "UNIQUE",
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tk-privolzhe-trans/",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "227",
+    "title": "ТЦ «Черёмушки»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.138854,
+      40.365564
+    ],
+    "address": "г. Владимир, пр-т Строителей, д. 9Б",
+    "location": "Владимир, Владимирская область",
+    "places": [
+      "Владимир",
+      "Владимирская область"
+    ],
+    "systems": [
+      "UNIQUE",
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tts-cheryemushki/",
+    "image": "img/commercial/tts-cheryemushki.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "226",
+    "title": "ТЦ «Добродом»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.102302,
+      40.346304
+    ],
+    "address": "г. Владимир, ул. Верхняя Дуброва, д. 44",
+    "location": "Владимир, Владимирская область",
+    "places": [
+      "Владимир",
+      "Владимирская область"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tts-dobrodom/",
+    "image": "img/commercial/tts-dobrodom.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "225",
+    "title": "Left&Right",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      60.02477,
+      30.262032
+    ],
+    "address": "г. Санкт-Петербург, ул. Парашютная, д. 43",
+    "location": "Санкт-Петербург",
+    "places": [
+      "Санкт-Петербург"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/left-right/",
+    "image": "img/commercial/left-right.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "2000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/frontbase-wp-unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "224",
+    "title": "Салон камня",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      60.091334,
+      30.394381
+    ],
+    "address": "Ленинградская обл., с.п. Бугровское, массив Корабсельки, ул. Карагандинская, уч. 1",
+    "location": "Корабсельки, Ленинградская область",
+    "places": [
+      "Корабсельки",
+      "Ленинградская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/salon-kamnya/",
+    "image": "img/commercial/salon-kamnya.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "700 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "223",
+    "title": "Торговый павильон в Химках",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.920401,
+      37.420734
+    ],
+    "address": "Московская обл., г. Химки, Вашутинское шоссе, стр. 33/2",
+    "location": "Химки, Московская область",
+    "places": [
+      "Химки",
+      "Московская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/torgovyy-pavilon-v-khimkakh/",
+    "image": "img/commercial/torgovyy-pavilon-v-khimkakh.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "210",
+    "title": "ФОК «Новая Истра»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.905686,
+      36.87426
+    ],
+    "address": "Московская обл., г. Истра, ул. Спортивная, 1",
+    "location": "Истра, Московская область",
+    "places": [
+      "Истра",
+      "Московская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/fok-novaya-istra/",
+    "image": "img/sports/fok-novaya-istra.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "208",
+    "title": "ТРЦ «Кварц»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.427216,
+      37.558789
+    ],
+    "address": "Московская обл., г. Подольск, ул. Комсомольская, 24",
+    "location": "Подольск, Московская область",
+    "places": [
+      "Подольск",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTTOP",
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/trts-kvarts/",
+    "image": "img/commercial/trts-kvarts.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "211",
+    "title": "Футбольно-регбийный манеж «Искандер»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.834455,
+      49.108733
+    ],
+    "address": "г. Казань, ул. Маршала Чуйкова, 8к2",
+    "location": "Казань, Республика Татарстан",
+    "places": [
+      "Казань",
+      "Республика Татарстан"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/futbolno-regbiynyy-manezh-iskander/",
+    "image": "img/sports/futbolno-regbiynyy-manezh-iskander.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "212",
+    "title": "Гипермаркет Евроспар",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.796127,
+      49.106414
+    ],
+    "address": "г. Казань, ул. Фатыха Амирхана, 101В",
+    "location": "Казань, Республика Татарстан",
+    "places": [
+      "Казань",
+      "Республика Татарстан"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/evrospar/",
+    "image": "img/commercial/evrospar.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "213",
+    "title": "Спортивный комплекс Снегирь Арена",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.592561,
+      37.201386
+    ],
+    "address": "Москва, Новомосковский адм. округ, р-он Внуково, д. Марушкино, 2",
+    "location": "Марушкино, Москва",
+    "places": [
+      "Марушкино",
+      "Москва"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/snegir-arena/",
+    "image": "img/sports/snegir-arena.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "525",
+    "title": "Магазин Дубна",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.730779,
+      37.145145
+    ],
+    "address": "Московская обл., г. Дубна, проспект Боголюбова, 42",
+    "location": "Дубна, Московская область",
+    "places": [
+      "Дубна",
+      "Московская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/magazin-dubna/",
+    "image": "img/commercial/magazin-dubna.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "524",
+    "title": "СК НЕВА-Арена",
+    "type": "Инфраструктурные объекты",
+    "coordinates": [
+      59.886085,
+      30.467728
+    ],
+    "address": "г. Санкт-Петербург, Дальневосточный проспект, 54",
+    "location": "Санкт-Петербург",
+    "places": [
+      "Санкт-Петербург"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/infrastrukturnye-obekty/sk-neva-arena/",
+    "image": "img/sports/sk-neva-arena.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "522",
+    "title": "Техцентр Истра",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      55.912072,
+      36.831322
+    ],
+    "address": "Московская обл., г. Истра, 2-я Первомайская улица",
+    "location": "Истра, Московская область",
+    "places": [
+      "Истра",
+      "Московская область"
+    ],
+    "systems": [
+      "AESTHETIC",
+      "ARTLINE",
+      "LED-подсветка"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/tekhtsentr-istra/",
+    "image": "img/production/tekhtsentr-istra.jpg",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          },
+          ", ",
+          {
+            "text": "Архитектурная облицовка ARTLINE",
+            "href": "https://frontside.ru/catalog/artline/"
+          },
+          ",",
+          {
+            "text": "Интегрированная LED-подсветка",
+            "href": "https://frontside.ru/catalog/led/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "521",
+    "title": "ТРЦ Небо",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.643165,
+      37.398186
+    ],
+    "address": "г. Москва, ул. Авиаторов, 3А",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "FRONTTOP",
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/trts-nebo/",
+    "image": "img/commercial/trts-nebo.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          },
+          ", ",
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "520",
+    "title": "ФОК в Зеленограде",
+    "type": "Инфраструктурные объекты",
+    "coordinates": [
+      55.977715,
+      37.165762
+    ],
+    "address": "г. Москва, г. Зеленоград, Панфиловский проспект, к1841",
+    "location": "Зеленоград, Москва",
+    "places": [
+      "Зеленоград",
+      "Москва"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/infrastrukturnye-obekty/fok-v-zelenograde/",
+    "image": "img/sports/fok-v-zelenograde.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "519",
+    "title": "Футбольный манеж Максат",
+    "type": "Инфраструктурные объекты",
+    "coordinates": [
+      55.757279,
+      49.18741
+    ],
+    "address": "г. Казань, ул. Хусаина Мавлютова, 4",
+    "location": "Казань, Республика Татарстан",
+    "places": [
+      "Казань",
+      "Республика Татарстан"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/infrastrukturnye-obekty/futbolnyy-manezh-maksat/",
+    "image": "img/sports/futbolnyy-manezh-maksat.webp",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "516",
+    "title": "Производственное предприятие ВМПАВТО",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      59.896079,
+      30.254037
+    ],
+    "address": "г. Санкт-Петербург, Промышленная улица, д.40 с.4",
+    "location": "Санкт-Петербург",
+    "places": [
+      "Санкт-Петербург"
+    ],
+    "systems": [
+      "UNIQUE",
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/predpriyatie-vmpavto/",
+    "image": "img/production/predpriyatie-vmpavto.jpg",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "515",
+    "title": "Технопарк Рябиновая",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      55.675189,
+      37.436149
+    ],
+    "address": "г. Москва, Рябиновая улица, 44А",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "UNIQUE",
+      "LED-подсветка"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/tekhnopark-ryabinovaya/",
+    "image": "img/production/tekhnopark-ryabinovaya.jpg",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Интегрированная LED-подсветка",
+            "href": "https://frontside.ru/catalog/led/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "514",
+    "title": "Многофункциональный комплекс Орбита",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      55.782803,
+      37.863495
+    ],
+    "address": "Московская обл., г.о. Балашиха, шоссе Энтузиастов, 2Б",
+    "location": "Балашиха, Московская область",
+    "places": [
+      "Балашиха",
+      "Московская область"
+    ],
+    "systems": [
+      "UNIQUE",
+      "FRONTBASE",
+      "ARTLINE"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/orbita/",
+    "image": "img/production/orbita.jpg",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          },
+          ", ",
+          {
+            "text": "Архитектурная облицовка Artline",
+            "href": "https://frontside.ru/catalog/artline/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "513",
+    "title": "Industrial HUB АйХаб",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      59.980763,
+      30.456176
+    ],
+    "address": "г. Санкт-Петербург, Индустриальный просп., 84, стр. 1",
+    "location": "Санкт-Петербург",
+    "places": [
+      "Санкт-Петербург"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/industrial-hub-aykhab/",
+    "image": "img/production/industrial-hub-aykhab.jpg",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "512",
+    "title": "Производственное предприятие Простор-Л",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      56.00768,
+      38.059499
+    ],
+    "address": "Московская обл., г.о. Щелково, д. Богослово",
+    "location": "Богослово, Московская область",
+    "places": [
+      "Богослово",
+      "Московская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/predpriyatie-prostor-l/",
+    "image": "img/production/predpriyatie-prostor-l.jpg",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "511",
+    "title": "Производственное предприятие Аргументум Фарма",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      56.760987,
+      37.170084
+    ],
+    "address": "Московская обл., г. Дубна",
+    "location": "Дубна, Московская область",
+    "places": [
+      "Дубна",
+      "Московская область"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/argumentum-farma/",
+    "image": "img/production/argumentum-farma.jpg",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "510",
+    "title": "Производственное предприятие Терминус",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      55.76249,
+      38.444061
+    ],
+    "address": "Московская обл., г. Электросталь",
+    "location": "Электросталь, Московская область",
+    "places": [
+      "Электросталь",
+      "Московская область"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/terminus/",
+    "image": "img/production/terminus.jpg",
+    "facts": [
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "105",
+    "title": "Подстанция «Спутник» в Воронеже",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      51.728528,
+      39.171614
+    ],
+    "address": "г. Воронеж",
+    "location": "Воронеж, Воронежская область",
+    "places": [
+      "Воронеж",
+      "Воронежская область"
+    ],
+    "systems": [
+      "FRONTTOP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/podstantsiya-sputnik-voronezh/",
+    "image": "img/engineering/podstantsiya-sputnik-voronezh-0.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "2 500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "109",
+    "title": "Завод смазочных материалов TOTAL",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      55.246283,
+      36.663178
+    ],
+    "address": "Калужская область, Боровский район, индустриальный парк «Ворсино»",
+    "location": "Ворсино, Калужская область",
+    "places": [
+      "Ворсино",
+      "Калужская область"
+    ],
+    "systems": [
+      "FRONTBASE WP"
+    ],
+    "href": "project-total.html",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "20 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "111",
+    "title": "ТРК «РИГА МОЛЛ»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.799865,
+      37.274366
+    ],
+    "address": "г. Москва, Новорижское шоссе, 22‑й км",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/riga-moll/",
+    "image": "img/commercial/riga-moll.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2013"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "12 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "113",
+    "title": "Ледовый дворец «Триумф»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.902797,
+      37.481259
+    ],
+    "address": "Московская обл., г. Химки, Совхозная ул., 23",
+    "location": "Химки, Московская область",
+    "places": [
+      "Химки",
+      "Московская область"
+    ],
+    "systems": [
+      "AESTHETIC",
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/triumph-khimki/",
+    "image": "img/sports/triumph-khimki.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2019"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "Aesthetic — 3 000 м², UNIQUE — 300 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          },
+          ", ",
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "120",
+    "title": "ТРЦ Торговый Квартал",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.452243,
+      37.763093
+    ],
+    "address": "Московская обл., г. Домодедово",
+    "location": "Домодедово, Московская область",
+    "places": [
+      "Домодедово",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE",
+      "Qbiss One"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/trc-kvartal/",
+    "image": "img/commercial/trc-kvartal.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2011"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "Frontbase — 1 500 м², Qbiss One — 5 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          },
+          ", Модульная фасадная система Qbiss One"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "122",
+    "title": "Гипермаркет «Леруа Мерлен» (Москва)",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.699428,
+      37.646099
+    ],
+    "address": "г. Москва, ЗИЛ",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/gipermarket-lerua-merlen/",
+    "image": "img/commercial/gipermarket-lerua-merlen.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "7 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "123",
+    "title": "Фабрика фарфора",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      47.222078,
+      39.720358
+    ],
+    "address": "г. Ростов‑на‑Дону",
+    "location": "Ростов-на-Дону, Ростовская область",
+    "places": [
+      "Ростов-на-Дону",
+      "Ростовская область"
+    ],
+    "systems": [
+      "FRONTBASE WP",
+      "FRONTBASE RP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/fabrika-farfora/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "40 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          },
+          ", ",
+          {
+            "text": "Кровельные сэндвич-панели Frontbase RP",
+            "href": "https://frontside.ru/catalog/frontbase-rp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "130",
+    "title": "Молочный завод «Северное молоко»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      58.87212,
+      40.26348
+    ],
+    "address": "Вологодская область, г. Грязовец",
+    "location": "Грязовец, Вологодская область",
+    "places": [
+      "Грязовец",
+      "Вологодская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/zavod-severnoe-moloko/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "2 500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/frontbase-wp-unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "131",
+    "title": "ТРЦ «Аура»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      57.627759,
+      39.871167
+    ],
+    "address": "г. Ярославль, ул. Победы, 41",
+    "location": "Ярославль, Ярославская область",
+    "places": [
+      "Ярославль",
+      "Ярославская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/trc-aura/",
+    "image": "img/commercial/trc-aura.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "12 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "132",
+    "title": "ТЦ «Яркий»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      57.645484,
+      39.953012
+    ],
+    "address": "г. Ярославль, проспект Машиностроителей, 30/18",
+    "location": "Ярославль, Ярославская область",
+    "places": [
+      "Ярославль",
+      "Ярославская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tc-yarkij/",
+    "image": "img/commercial/tc-yarkij.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2014"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "15 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "133",
+    "title": "Завод «Либхер»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      56.297933,
+      43.439723
+    ],
+    "address": "Нижегородская область, г. Дзержинск",
+    "location": "Дзержинск, Нижегородская область",
+    "places": [
+      "Дзержинск",
+      "Нижегородская область"
+    ],
+    "systems": [
+      "FRONTBASE WP",
+      "FRONTBASE RP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/zavod-liebherr/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "35 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          },
+          ", ",
+          {
+            "text": "Кровельные сэндвич-панели Frontbase RP",
+            "href": "https://frontside.ru/catalog/frontbase-rp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "135",
+    "title": "Автосалон «Порше»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.597568,
+      37.503724
+    ],
+    "address": "г. Москва, Ясенево, МКАД, 39‑й км",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "Qbiss One"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/porsche-yasenevo/",
+    "image": "img/commercial/porsche-yasenevo.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          "Модульная фасадная система Qbiss One"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "137",
+    "title": "Автосалон «Рено»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      54.735152,
+      55.958736
+    ],
+    "address": "г. Уфа",
+    "location": "Уфа, Республика Башкортостан",
+    "places": [
+      "Уфа",
+      "Республика Башкортостан"
+    ],
+    "systems": [
+      "Qbiss One"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/avtosalon-reno/",
+    "image": "img/commercial/avtosalon-reno.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          "Модульная фасадная система Qbiss One"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "138",
+    "title": "Завод керамической плитки «Italon»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      54.906782,
+      38.092709
+    ],
+    "address": "МО, г. Ступино",
+    "location": "Ступино, Московская область",
+    "places": [
+      "Ступино",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE WP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/italon/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "23 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "141",
+    "title": "Центр Художественной гимнастики Ирины Винер‑Усмановой",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.717381,
+      37.562442
+    ],
+    "address": "г. Москва, Лужники",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/rhythmic-gymnastics-center/",
+    "image": "img/sports/rhythmic-gymnastics-center.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2019"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "10 500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "144",
+    "title": "Автосалон «Хендэ»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      45.03547,
+      38.975313
+    ],
+    "address": "Краснодарский край",
+    "location": "Краснодарский край",
+    "places": [
+      "Краснодарский край"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/hyundai-krasnodar/",
+    "image": "img/commercial/hyundai-krasnodar.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "1 200 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "145",
+    "title": "ТЦ «Семья»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      54.74972,
+      56.000178
+    ],
+    "address": "г. Уфа, просп. Октября, 34",
+    "location": "Уфа, Республика Башкортостан",
+    "places": [
+      "Уфа",
+      "Республика Башкортостан"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tc-semya/",
+    "image": "img/commercial/tc-semya.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "7 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "147",
+    "title": "Логистический комплекс «Логопарк Белая Дача»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.653799,
+      37.880559
+    ],
+    "address": "Московская обл., г. Котельники, Яничкин пр., 5",
+    "location": "Котельники, Московская область",
+    "places": [
+      "Котельники",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/logisticheskij-kompleks-logopark/",
+    "image": "img/logistics/logisticheskij-kompleks-logopark-0.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "16 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "149",
+    "title": "ТЦ «Москворечье»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.653407,
+      37.646369
+    ],
+    "address": "г. Москва, Каширское шоссе, 26",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tc-moskvoreche/",
+    "image": "img/commercial/tc-moskvoreche.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2012"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "5 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "154",
+    "title": "Акватория ЗИЛ",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.700999,
+      37.647356
+    ],
+    "address": "г. Москва, ул. Автозаводская, дом 23А, корпус 4",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/akvatoriya-zil/",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2019"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "6 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "155",
+    "title": "АЗС «CITY Oil» (запад)",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.109757,
+      40.314144
+    ],
+    "address": "г. Владимир, Московское шоссе, 12",
+    "location": "Владимир, Владимирская область",
+    "places": [
+      "Владимир",
+      "Владимирская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/azs-city-oil-vladimir/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "300 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "157",
+    "title": "Мойка «Шик&Блеск»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.129057,
+      40.406635
+    ],
+    "address": "г. Владимир",
+    "location": "Владимир, Владимирская область",
+    "places": [
+      "Владимир",
+      "Владимирская область"
+    ],
+    "systems": [
+      "FRONTBASE",
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/mojka-shik-blesk/",
+    "image": "img/commercial/mojka-shik-blesk.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "250 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          },
+          ", ",
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "160",
+    "title": "Завод «Цикл»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      56.330725,
+      41.279348
+    ],
+    "address": "Владимирская область, г. Ковров",
+    "location": "Ковров, Владимирская область",
+    "places": [
+      "Ковров",
+      "Владимирская область"
+    ],
+    "systems": [
+      "FRONTBASE WP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/cikl-kovrov/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "3 600 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "161",
+    "title": "ТЦ «Аркада»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      54.720461,
+      56.001556
+    ],
+    "address": "г. Уфа, ул. Минигали Губайдуллина, 6",
+    "location": "Уфа, Республика Башкортостан",
+    "places": [
+      "Уфа",
+      "Республика Башкортостан"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tc-arkada/",
+    "image": "img/commercial/tc-arkada.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2014"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "14 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "167",
+    "title": "Логистический центр Видное",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.557037,
+      37.70876
+    ],
+    "address": "Московская обл., г. Видное",
+    "location": "Видное, Московская область",
+    "places": [
+      "Видное",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/logisticheskij-centr-vidnoe/",
+    "image": "img/logistics/logisticheskij-centr-vidnoe-0.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "10 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные и кровельные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "168",
+    "title": "Завод «Амстар Эфес»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      54.79608,
+      56.071969
+    ],
+    "address": "г. Уфа",
+    "location": "Уфа, Республика Башкортостан",
+    "places": [
+      "Уфа",
+      "Республика Башкортостан"
+    ],
+    "systems": [
+      "FRONTBASE WP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/amstar-efes/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "10 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "169",
+    "title": "ТЦ «МегаГРИНН»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      50.632604,
+      36.570599
+    ],
+    "address": "г. Белгород, просп. Богдана Хмельницкого, 137Т",
+    "location": "Белгород, Белгородская область",
+    "places": [
+      "Белгород",
+      "Белгородская область"
+    ],
+    "systems": [
+      "Qbiss One"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tc-megagrinn/",
+    "image": "img/commercial/tc-megagrinn.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2021"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "7 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          "Модульная фасадная система Qbiss One"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "170",
+    "title": "Логистический центр «Юг‑логистик»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.456673,
+      37.558275
+    ],
+    "address": "Московская обл., г. Подольск",
+    "location": "Подольск, Московская область",
+    "places": [
+      "Подольск",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/logisticheskij-centr-yug-logistik/",
+    "image": "img/logistics/logisticheskij-centr-yug-logistik-0.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "15 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "171",
+    "title": "Гипермаркет «Клондайк»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      47.222078,
+      39.720358
+    ],
+    "address": "г. Ростов‑на‑Дону, Зарядный переулок",
+    "location": "Ростов-на-Дону, Ростовская область",
+    "places": [
+      "Ростов-на-Дону",
+      "Ростовская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/gipermarket-klondajk/",
+    "image": "img/commercial/gipermarket-klondajk.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "11 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "172",
+    "title": "Фабрика по производству керамической плитки «Ласселсбергер керамикс»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      54.596457,
+      55.911341
+    ],
+    "address": "г. Уфа",
+    "location": "Уфа, Республика Башкортостан",
+    "places": [
+      "Уфа",
+      "Республика Башкортостан"
+    ],
+    "systems": [
+      "FRONTBASE WP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/lasselsberger-ceramics-ufa/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "20 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "173",
+    "title": "Завод «НЛМК»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      52.57155,
+      39.622072
+    ],
+    "address": "г. Липецк",
+    "location": "Липецк, Липецкая область",
+    "places": [
+      "Липецк",
+      "Липецкая область"
+    ],
+    "systems": [
+      "FRONTBASE WP",
+      "FRONTBASE RP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/nlmk/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "7 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          },
+          ", ",
+          {
+            "text": "Кровельные сэндвич-панели Frontbase RP",
+            "href": "https://frontside.ru/catalog/frontbase-rp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "177",
+    "title": "ММТУ «Сколково»",
+    "type": "Инфраструктурные объекты",
+    "coordinates": [
+      55.699541,
+      37.34385
+    ],
+    "address": "г. Москва",
+    "location": "Москва",
+    "places": [
+      "Москва",
+      "Сколково"
+    ],
+    "systems": [
+      "FRONTBASE WP"
+    ],
+    "href": "https://frontside.ru/projects/infrastrukturnye-obekty/mmtu-skolkovo/",
+    "image": "img/transport/mmtu-skolkovo-1.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "23 500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "180",
+    "title": "Гипермаркет Касторама",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.780583,
+      49.204771
+    ],
+    "address": "г. Казань, проспект Альберта Камалеева, 44",
+    "location": "Казань, Республика Татарстан",
+    "places": [
+      "Казань",
+      "Республика Татарстан"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/gipermarket-kastorama/",
+    "image": "img/commercial/gipermarket-kastorama.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2018"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "7 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "184",
+    "title": "Гипермаркет «М5 Молл»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      54.650551,
+      39.636235
+    ],
+    "address": "г. Рязань, Московское шоссе, 65А",
+    "location": "Рязань, Рязанская область",
+    "places": [
+      "Рязань",
+      "Рязанская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/gipermarket-m5-moll/",
+    "image": "img/commercial/gipermarket-m5-moll.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "10 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "185",
+    "title": "Клиника «Бэбибум»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.166005,
+      40.482596
+    ],
+    "address": "г. Владимир, ул. Добросельская, 176",
+    "location": "Владимир, Владимирская область",
+    "places": [
+      "Владимир",
+      "Владимирская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/klinika-bebibum/",
+    "image": "img/public/klinika-bebibum-project.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "2 500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "186",
+    "title": "ТЦ «Порт»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.724784,
+      49.191835
+    ],
+    "address": "г. Казань, Оренбургский тракт, 158",
+    "location": "Казань, Республика Татарстан",
+    "places": [
+      "Казань",
+      "Республика Татарстан"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tc-port/",
+    "image": "img/commercial/tc-port.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "18 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "188",
+    "title": "Логистический центр Борисовский",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.481097,
+      37.602714
+    ],
+    "address": "Московская обл., г. Подольск, д. Борисовка",
+    "location": "Борисовка, Московская область",
+    "places": [
+      "Борисовка",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/logisticheskij-centr-borisovka/",
+    "image": "img/logistics/logisticheskij-centr-borisovka-0.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "40 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "189",
+    "title": "ТЦ « ГоркиПарк»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.76468,
+      49.185206
+    ],
+    "address": "г. Казань, ул. Рихарда Зорге, 11Б",
+    "location": "Казань, Республика Татарстан",
+    "places": [
+      "Казань",
+      "Республика Татарстан"
+    ],
+    "systems": [
+      "AESTHETIC",
+      "Qbiss One"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/gorkipark/",
+    "image": "img/commercial/gorkipark.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "Aesthetic — 7 000 м², Qbiss One — 2 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          },
+          ", Модульная фасадная система Qbiss One"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "190",
+    "title": "ТРЦ «Тандем Галерея»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.821047,
+      49.093442
+    ],
+    "address": "г. Казань, проспект Ибрагимова, 56",
+    "location": "Казань, Республика Татарстан",
+    "places": [
+      "Казань",
+      "Республика Татарстан"
+    ],
+    "systems": [
+      "FRONTBASE",
+      "Qbiss One"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/trc-tandem-galereya/",
+    "image": "img/commercial/trc-tandem-galereya.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "3 300 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          },
+          ", Модульная фасадная система Qbiss One"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "191",
+    "title": "Логистический комплекс «Быково»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.629135,
+      38.070817
+    ],
+    "address": "Московская обл., п. Быково, территория бывшего аэродрома «Быково»",
+    "location": "Быково, Московская область",
+    "places": [
+      "Быково",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/bykovo/",
+    "image": "img/logistics/bykovo-0.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "30 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "192",
+    "title": "Гипермаркет «Лакмин»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      54.834589,
+      38.15154
+    ],
+    "address": "Московская обл., г. Кашира, ул. Садовая, 24",
+    "location": "Кашира, Московская область",
+    "places": [
+      "Кашира",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE",
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/lakmin/",
+    "image": "img/commercial/lakmin.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "Frontbase — 1 000 м², Aesthetic — 1 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          },
+          ", ",
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "194",
+    "title": "Завод «АРХБУМ»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      55.82236,
+      37.12045
+    ],
+    "address": "МО, Истринский район, с/п Павло‑Слободское, д. Лешково",
+    "location": "Лешково, Московская область",
+    "places": [
+      "Лешково",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE WP"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/arhbum/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "12 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP",
+            "href": "https://frontside.ru/catalog/frontbase-wp/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "195",
+    "title": "Логистический центр ПЭК",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.534312,
+      37.578348
+    ],
+    "address": "г. Москва, ул. 2‑я Мелитопольская, 12Ас1",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/logisticheskij-centr-pek/",
+    "image": "img/logistics/logisticheskij-centr-pek-0.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "18 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "196",
+    "title": "АЗС «Сити Ойл» (юг)",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      56.14914,
+      40.400346
+    ],
+    "address": "г. Владимир, ул. Курская, 5",
+    "location": "Владимир, Владимирская область",
+    "places": [
+      "Владимир",
+      "Владимирская область"
+    ],
+    "systems": [
+      "FRONTTOP"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/kompleks-azs-sitiojl/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "200 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "198",
+    "title": "Бассейн «Буревестник»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.740192,
+      49.187979
+    ],
+    "address": "г. Казань, проспект Победы, 7",
+    "location": "Казань, Республика Татарстан",
+    "places": [
+      "Казань",
+      "Республика Татарстан"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/bassejn-burevestnik/",
+    "image": "img/sports/bassejn-burevestnik.webp",
+    "facts": [
+      {
+        "label": "Сроки строительства",
+        "parts": [
+          "2010"
+        ]
+      },
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "1 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "199",
+    "title": "Павильон «Кафе/цветы»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.72928,
+      37.969128
+    ],
+    "address": "МО, г. Балашиха, мкр‑н Павлино",
+    "location": "Балашиха, Московская область",
+    "places": [
+      "Балашиха",
+      "Московская область"
+    ],
+    "systems": [
+      "UNIQUE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/pavilon-kafecvety/",
+    "image": "img/commercial/pavilon-kafecvety.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "250 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадная система UNIQUE",
+            "href": "https://frontside.ru/catalog/frontbase-wp-unique/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "200",
+    "title": "Торговый центр Железнодорожный",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.751396,
+      38.007262
+    ],
+    "address": "Московская обл., г.о. Балашиха, мкр. Железнодорожный, ул. Советская, 1А",
+    "location": "Железнодорожный, Московская область",
+    "places": [
+      "Железнодорожный",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTTOP"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/tc-zheleznodorozhnyj/",
+    "image": "img/commercial/tc-zheleznodorozhnyj.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "1 500 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Модульная фасадная система FRONTTOP",
+            "href": "https://frontside.ru/catalog/fronttop/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "201",
+    "title": "Автосалон «Мерседес» Люберцы",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.658225,
+      37.897487
+    ],
+    "address": "Московская обл., г. Люберцы, Новорязанское шоссе, 11/1",
+    "location": "Люберцы, Московская область",
+    "places": [
+      "Люберцы",
+      "Московская область"
+    ],
+    "systems": [
+      "AESTHETIC"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/avtosalon-mersedes/",
+    "image": "img/commercial/avtosalon-mersedes.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "3 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Вертикальная фасадная система Aesthetic",
+            "href": "https://frontside.ru/catalog/aesthetic/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "204",
+    "title": "ТЦ «Карусель»",
+    "type": "Коммерческая недвижимость",
+    "coordinates": [
+      55.485336,
+      37.564275
+    ],
+    "address": "Москва, поселение Рязановское, Симферопольское шоссе, 20А, стр. 1",
+    "location": "Москва",
+    "places": [
+      "Москва"
+    ],
+    "systems": [
+      "FRONTBASE"
+    ],
+    "href": "https://frontside.ru/projects/kommercheskaya-nedvizhimost/karusel/",
+    "image": "img/commercial/karusel.webp",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "6 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase",
+            "href": "https://frontside.ru/catalog/frontbase/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "206",
+    "title": "Хлебобулочный комбинат ГК «Сапсан»",
+    "type": "Промышленные объекты",
+    "coordinates": [
+      56.007831,
+      35.970359
+    ],
+    "address": "Московская обл., Волоколамский район",
+    "location": "Волоколамский район, Московская область",
+    "places": [
+      "Волоколамский район",
+      "Московская область"
+    ],
+    "systems": [
+      "FRONTBASE WP Aesthetic"
+    ],
+    "href": "https://frontside.ru/projects/promyshlennye-obekty/khlebobulochnyy-kombinat-sapsan/",
+    "facts": [
+      {
+        "label": "Площадь фасадов",
+        "parts": [
+          "3 000 м²"
+        ]
+      },
+      {
+        "label": "Применяемое решение",
+        "parts": [
+          {
+            "text": "Фасадные сэндвич-панели Frontbase WP Aesthetic",
+            "href": "https://frontside.ru/catalog/frontbase-wp-aesthetic/"
+          }
+        ]
+      }
+    ]
+  }
+]

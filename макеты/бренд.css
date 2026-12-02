@@ -247,7 +247,7 @@ body :not(.project-card__badges > *):not(.selected-filter) { border-radius: 0 !i
 .projects-page :is(.footer__contacts address, .filter-group label, .section-label, .category-intro .section-label) { font-size: var(--fs-ui); line-height: var(--lh-ui); }
 .footer__contacts > a[href^="mailto:"] {
   text-decoration: underline 1px var(--brand-red);
-  text-underline-offset: .16em;
+  text-underline-offset: calc(.16em + 2px);
 }
 /* Подписи */
 .projects-page :is(.solution-card small, .solution-card em, .category-form__agree span, .category-form__agree a) { font-size: var(--fs-caption); line-height: var(--lh-caption); }

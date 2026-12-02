@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>География проектов — Frontside</title>
+  <meta name="yandex-maps-api-key" content="e84e37b0-f9f6-40ea-be9c-8c366fa659e5">
+  <meta name="description" content="Карта реализованных проектов Frontside в России и странах СНГ. Найдите объекты и фасадные системы по городу, региону и типу здания.">
+  <link rel="preload" href="fonts/SolomonSans-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="стиль.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="category-production.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="project-geography.css">
+  <link rel="stylesheet" href="бренд.css">
+</head>
+<body class="projects-page geography-page" id="top">
+  <header class="header is-scrolled">
+    <div class="container header__inner">
+      <a class="logo" href="client-home.html" aria-label="Frontside"><img src="img/logo.png" alt="Frontside"></a>
+      <nav class="nav nav--main" aria-label="Основная навигация">
+        <a href="https://frontside.ru/catalog/">Каталог</a><a href="solution-premium.html">Решения</a><a href="https://frontside.ru/services/">Услуги</a><a class="is-active" href="projects.html">Проекты</a><a href="https://frontside.ru/downloads/">Документы</a>
+      </nav>
+      <nav class="nav nav--side" aria-label="Дополнительная навигация">
+        <a href="https://frontside.ru/about/">О компании</a><a href="news.html">Новости</a><a href="https://frontside.ru/contacts/">Контакты</a>
+      </nav>
+      <a class="header__phone" href="tel:+74956428091">+7 (495) 642-80-91</a>
+      <div class="header__actions">
+        <button class="icon-btn" type="button" aria-label="Поиск"><svg width="50" height="50" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="29" cy="28" r="8"/><path d="M35.2 34.2 41.7 40.7"/></svg></button>
+        <a class="btn-accent" href="#feedback">Отправить заявку</a>
+        <button class="burger" type="button" aria-label="Открыть меню"><svg width="25" height="16" viewBox="0 0 25 16" fill="none" stroke="#414141" stroke-width="2"><path d="M0 1h25M0 8h25M0 15h25"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="container breadcrumbs" aria-label="Хлебные крошки">
+      <a href="client-home.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <span aria-current="page">География проектов</span>
+    </nav>
+
+    <div class="container geography">
+      <header class="geography-intro">
+        <h1>География проектов</h1>
+        <p>Реализованные проекты Frontside в России и странах СНГ</p>
+      </header>
+
+      <div class="geography-toolbar">
+        <form id="geography-filters" class="geography-filters" aria-label="Фильтр проектов">
+          <div class="geography-field category-form__field geography-select geography-place">
+            <input id="geography-place" type="text" role="combobox" aria-label="Введите город или регион" aria-autocomplete="list" aria-expanded="false" aria-controls="geography-places" disabled autocomplete="off" spellcheck="false" placeholder="Введите город или регион">
+            <button id="geography-place-toggle" class="geography-select__toggle" type="button" tabindex="-1" aria-label="Показать города и регионы" aria-controls="geography-places" aria-expanded="false" disabled></button>
+            <div id="geography-places" class="geography-options" role="listbox" aria-label="Города и регионы" hidden></div>
+          </div>
+          <div class="geography-field category-form__field geography-select">
+            <input id="geography-type" type="text" role="combobox" aria-label="Тип объекта" aria-expanded="false" aria-controls="geography-types" placeholder="Все типы объекта" autocomplete="off" readonly disabled>
+            <button id="geography-type-toggle" class="geography-select__toggle" type="button" tabindex="-1" aria-label="Показать типы объектов" aria-controls="geography-types" aria-expanded="false" disabled></button>
+            <div id="geography-types" class="geography-options" role="listbox" aria-label="Типы объектов" hidden></div>
+          </div>
+          <button id="geography-reset" class="fs-link geography-reset" type="button" hidden>Сбросить</button>
+        </form>
+        <div class="product-chips geography-view" role="group" aria-label="Вид результатов">
+          <button class="product-chip" type="button" aria-pressed="false" aria-controls="geography-map-view" data-geography-view="map" disabled>Карта</button>
+          <button class="product-chip" type="button" aria-pressed="false" aria-controls="geography-list-view" data-geography-view="list" disabled>Карточки</button>
+        </div>
+      </div>
+
+      <p id="geography-loading" class="geography-message" role="status">Загружаем проекты…</p>
+
+      <div id="geography-load-error" class="geography-message" role="alert" hidden>
+        <strong>Не удалось загрузить проекты</strong>
+        <p><a href="projects.html" class="fs-link">Перейти в раздел «Проекты»</a></p>
+      </div>
+
+      <div id="geography-empty" class="geography-message" hidden>
+        <strong>По этим условиям ничего не найдено</strong>
+        <p>Введите другой город или измените тип объекта.</p>
+        <button class="fs-link geography-message__reset" type="button">Сбросить фильтры</button>
+      </div>
+
+      <div id="geography-no-photos" class="geography-message" role="status" hidden>
+        <strong>У этих проектов пока нет фотографий</strong>
+      </div>
+
+      <section id="geography-map-view" class="geography-map-view" aria-label="Карта проектов" hidden>
+        <div id="geography-map" class="geography-map" aria-label="Интерактивная карта реализованных проектов"></div>
+        <aside id="geography-preview" class="geography-preview" aria-label="Выбранный объект" hidden></aside>
+      </section>
+      <p id="geography-map-error" class="geography-message" role="status" hidden>Карта недоступна. Открыты карточки проектов.</p>
+
+      <section id="geography-list-view" aria-label="Карточки проектов" hidden>
+        <div id="geography-results" class="geography-results"></div>
+      </section>
+
+      <noscript>
+        <p class="geography-message">Для просмотра карты включите JavaScript. <a class="fs-link" href="projects.html">Открыть раздел «Проекты»</a></p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="footer" id="feedback">
+    <div class="container footer__grid">
+      <div class="footer__brand">Меняем облик<br>современных городов</div>
+      <nav class="footer__nav" aria-label="Разделы сайта">
+        <a href="https://frontside.ru/catalog/">Каталог продукции</a><a href="projects.html">Проекты</a><a href="https://frontside.ru/services/">Услуги</a>
+      </nav>
+      <nav class="footer__nav" aria-label="О компании">
+        <a href="requisites.html">Реквизиты</a><a href="https://frontside.ru/work-us/">Вакансии</a><a href="https://frontside.ru/downloads/">Материалы для скачивания</a><a href="https://frontside.ru/contacts/">Контакты</a>
+      </nav>
+      <div class="footer__contacts">
+        <span>Центральный офис</span><address>Москва, ул. Барклая, д. 6, стр. 5, БЦ «Барклай-Плаза»</address>
+        <span>Почта</span><a href="mailto:info@frontside.ru">info@frontside.ru</a>
+        <span>Телефон</span><a href="tel:+74956428091">+7 (495) 642-80-91</a>
+        <div class="footer__social"><a href="https://t.me/Frontside_original" aria-label="Telegram">TG</a><a href="https://rutube.ru/channel/39600399/" aria-label="Rutube">R</a><a href="https://vk.com/frontside" aria-label="ВКонтакте">VK</a><a class="footer__to-top" href="#top" aria-label="Наверх"><svg class="fs-arrow fs-arrow--up" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></a></div>
+      </div>
+    </div>
+    <div class="container footer__bottom"><span>© 2001–2026 Frontside</span><a href="requisites.html">Реквизиты</a><a href="https://frontside.ru/privacy/">Политика конфиденциальности</a><a href="https://frontside.ru/cookie/">Об использовании Cookie</a><a href="#top" aria-label="Наверх"><svg class="fs-arrow fs-arrow--up" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></a></div>
+  </footer>
+
+  <script src="form-modal.js"></script>
+  <script src="phone-mask.js"></script>
+  <script src="menu.js?v=20261125-dropdown" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="project-geography.js" defer></script>
+</body>
+</html>
