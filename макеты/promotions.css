@@ -247,7 +247,19 @@
 }
 
 @media (max-width: 767px) {
-  .promotions-page { --promotion-card-gap: var(--space-32); }
+  .promotions-page .promotions-filters.product-chips {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .promotions-page .promotions-filters::-webkit-scrollbar { display: none; }
+  .promotions-page .promotions-filters .product-chip { flex: 0 0 auto; }
+
+  .promotions-page { --promotion-card-gap: var(--space-12); }
+  .promotions-page .promotion-grid { row-gap: var(--promotion-card-gap); }
   .promotion-feature__copy { padding: var(--space-16); }
   .promotion-card__copy { padding: var(--space-24) var(--space-16); }
 }

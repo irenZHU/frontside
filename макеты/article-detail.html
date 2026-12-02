@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="projects.css">
   <link rel="stylesheet" href="category-production.css">
   <link rel="stylesheet" href="news.css?v=20261125-pagination">
-  <link rel="stylesheet" href="news-detail.css?v=20261126-related">
-  <link rel="stylesheet" href="articles.css?v=20261126-related">
+  <link rel="stylesheet" href="news-detail.css?v=20261126-related-counter">
+  <link rel="stylesheet" href="articles.css?v=20261126-mobile-cards">
   <link rel="stylesheet" href="бренд.css?v=20261125-pagination">
 </head>
 <body class="projects-page news-page news-detail-page" id="top">
@@ -69,7 +69,7 @@
           <h2 id="related-title">Другие статьи</h2>
           <a class="fs-link" href="articles.html">Все статьи</a>
         </div>
-        <div class="news-grid">
+        <div class="news-grid news-related__track" tabindex="0" role="region" aria-labelledby="related-title">
         <article class="news-card article-card">
           <a class="news-card__link" href="https://frontside.ru/about/publications/fasadnye-sistemy-dlya-nestandartnykh-obektov/">
             <div class="article-card__copy">
@@ -101,6 +101,9 @@
           </a>
         </article>
         </div>
+        <div class="news-related__nav" hidden>
+          <span class="category-intro__counter" aria-live="polite" aria-atomic="true"><b data-gallery-index>01</b><span data-gallery-total>03</span></span>
+        </div>
       </div>
     </section>
   </main>
@@ -123,5 +126,6 @@
     <div class="container footer__bottom"><span>© 2001–2026 Frontside</span><a href="requisites.html">Реквизиты</a><a href="https://frontside.ru/privacy/">Политика конфиденциальности</a><a href="https://frontside.ru/cookie/">Об&nbsp;использовании Cookie</a><a href="#top" aria-label="Наверх"><svg class="fs-arrow fs-arrow--up" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></a></div>
   </footer>
   <script src="menu.js?v=20261125-dropdown" defer></script>
+  <script src="news-gallery.js?v=20261126-related-counter" defer></script>
 </body>
 </html>

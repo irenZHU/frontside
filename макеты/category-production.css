@@ -184,7 +184,7 @@
 .category-form__contacts a:hover { color: var(--red); }
 
 .category-form__form { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 40px; background: var(--brand-white); }
-.category-form__field input { width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--brand-grey); border-radius: 0; background: none; color: var(--title); font: 500 16px/22px var(--font); outline: none; transition: border-color .2s; }
+.category-form__field :is(input, select) { width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--brand-grey); border-radius: 0; background: none; color: var(--title); font: 500 16px/22px var(--font); outline: none; transition: border-color .2s; }
 .category-form__field input::placeholder { color: var(--muted); }
 /* В заполненном поле над значением — подпись 12/16 (скрытая подпись поля становится видимой); в пустом — плейсхолдер */
 .category-form__field { position: relative; display: block; }
@@ -192,8 +192,8 @@
 .category-form__field:has(input:not(:placeholder-shown)) > .visually-hidden { opacity: 1; transform: none; }
 /* автозаполнение браузера — без голубой заливки */
 .category-form__field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px var(--brand-white) inset; -webkit-text-fill-color: var(--title); caret-color: var(--title); }
-.category-form__field input:hover { border-bottom-color: var(--title); }   /* линия поля — светло-серая фирменная; при наведении темнеет, в фокусе красная */
-.category-form__field input:focus { border-bottom-color: var(--red); }
+.category-form__field :is(input, select):hover { border-bottom-color: var(--title); }   /* линия поля — светло-серая фирменная; при наведении темнеет, в фокусе красная */
+.category-form__field :is(input, select):focus { border-bottom-color: var(--red); }
 .category-form__agree { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
 :is(.category-form, .form-modal) input[type="checkbox"] { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; border: 1px solid var(--brand-line); border-radius: 0; background: var(--brand-white); appearance: none; cursor: pointer; outline: none; }   /* как чекбоксы фильтра «Проектов» */
 :is(.category-form, .form-modal) input[type="checkbox"]:checked { border-color: var(--red); background: var(--red); box-shadow: inset 0 0 0 3px var(--brand-white); }

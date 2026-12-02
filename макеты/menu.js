@@ -161,7 +161,7 @@ const SITE_MENU = [
             },
             {
               "t": "География проектов",
-              "href": "https://frontside.ru/projects/map/"
+              "href": "project-geography.html"
             }
           ]
         },
@@ -226,7 +226,7 @@ const SITE_MENU = [
       "items": [
         {
           "t": "География проектов",
-          "href": "https://frontside.ru/projects/map/"
+          "href": "project-geography.html"
         }
       ]
     },
