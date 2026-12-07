@@ -105,14 +105,14 @@
   video.hidden = params.get('video') === 'off';
   if (!video.hidden) {
     const cover = video.querySelector('.careers-video__cover');
-    const player = video.querySelector('iframe');
+    const player = video.querySelector('video');
     cover.addEventListener('click', () => {
-      const source = new URL(player.dataset.src);
-      source.searchParams.set('autoplay', '1');
-      player.src = source.href;
       player.hidden = false;
       cover.hidden = true;
       player.focus({ preventScroll: true });
+      player.play().catch(() => {
+        // The native controls remain available if playback cannot start automatically.
+      });
     }, { once: true });
   }
 
