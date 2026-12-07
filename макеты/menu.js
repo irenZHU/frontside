@@ -54,7 +54,7 @@ const SITE_MENU = [
             },
             {
               "t": "Вакансии",
-              "href": "https://frontside.ru/work-us/"
+              "href": "work-us.html"
             }
           ]
         }
