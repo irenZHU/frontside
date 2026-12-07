@@ -75,27 +75,6 @@
   gallery.hidden = false;
   scheduleAutoplay();
 
-  const introduction = document.querySelector('.careers-values__intro p');
-  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-    let wordIndex = 0;
-    const words = introduction.textContent.split(/(\s+)/).map(part => {
-      if (!part.trim()) return document.createTextNode(part);
-      const word = document.createElement('span');
-      word.className = 'reveal-word';
-      word.style.setProperty('--word-delay', `${wordIndex++ * 24}ms`);
-      word.textContent = part;
-      return word;
-    });
-    introduction.replaceChildren(...words);
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      introduction.classList.add('is-revealed');
-      observer.disconnect();
-    }, { threshold: .25, rootMargin: '0px 0px -10% 0px' });
-    observer.observe(introduction);
-  }
-
   const params = new URLSearchParams(location.search);
   const jobs = document.querySelector('[data-careers-jobs]');
   const empty = document.querySelector('[data-careers-empty]');
