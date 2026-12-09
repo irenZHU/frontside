@@ -67,7 +67,7 @@
       ['Карточка премиального объекта', '.premium-object', { states: ['normal','hover'], labels: ['Обычное','Наведение'] }]
     ] },
     'atoms-news-card': { page: 'news.html', live: true, ready: '#news-archive[aria-busy="false"]', rows: [
-      ['Карточка новости', '.news-card:has(.news-status)', { states: ['normal','hover'], labels: ['Обычное','Наведение'], target: '.news-card__link' }]
+      ['Карточка новости', '#news-grid .news-card', { states: ['normal','hover'], labels: ['Обычное','Наведение'], target: '.news-card__link' }]
     ] }
   };
   let sourceFrame;

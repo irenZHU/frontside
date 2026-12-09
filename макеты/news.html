@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="стиль.css">
   <link rel="stylesheet" href="projects.css">
   <link rel="stylesheet" href="category-production.css">
-  <link rel="stylesheet" href="news.css?v=20261125-pagination">
-  <link rel="stylesheet" href="articles.css?v=20261126-mobile-cards">
-  <link rel="stylesheet" href="бренд.css?v=20261125-pagination">
+  <link rel="stylesheet" href="news.css?v=20261209-page-intro">
+  <link rel="stylesheet" href="articles.css?v=20261209-page-intro">
+  <link rel="stylesheet" href="бренд.css?v=20261209-page-intro">
 </head>
 <body class="projects-page news-page articles-page" id="top">
 <header class="header is-scrolled">
@@ -37,8 +37,14 @@
   <main>
     <nav class="container breadcrumbs" aria-label="Хлебные крошки"><a href="client-home.html">Главная</a><span aria-current="page">Новости</span></nav>
     <section class="container news-intro" aria-labelledby="news-title">
-      <h1 id="news-title">Новости</h1>
-      <p>Показываем здания с&nbsp;фасадными системами Frontside, рассказываем о&nbsp;новых технологиях производства панелей и&nbsp;приглашаем на&nbsp;выставки и&nbsp;вебинары.</p>
+      <div class="news-intro__copy">
+        <h1 id="news-title">Новости</h1>
+        <p>Показываем здания с&nbsp;фасадными системами Frontside, рассказываем о&nbsp;новых технологиях производства панелей и&nbsp;приглашаем на&nbsp;выставки и&nbsp;вебинары.</p>
+      </div>
+      <a class="category-all-link news-intro__subscribe" href="https://t.me/Frontside_original" target="_blank" rel="noopener">
+        <span>Подписаться в Telegram</span>
+        <svg class="fs-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg>
+      </a>
     </section>
     <section class="container news-archive" id="news-archive" tabindex="-1" aria-label="Лента новостей" aria-busy="true">
       <p class="visually-hidden" id="news-count" aria-live="polite" aria-atomic="true"></p>
@@ -68,7 +74,7 @@
     </div>
     <div class="container footer__bottom"><span>© 2001–2026 Frontside</span><a href="https://frontside.ru/about/requisites/">Реквизиты</a><a href="https://frontside.ru/privacy/">Политика конфиденциальности</a><a href="https://frontside.ru/cookie/">Об&nbsp;использовании Cookie</a><a href="#top" aria-label="Наверх"><svg class="fs-arrow fs-arrow--up" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></a></div>
   </footer>
-  <script src="news.js?v=20261125-technobuild" defer></script>
+  <script src="news.js?v=20261208-no-badge" defer></script>
   <script src="form-modal.js"></script>
   <script src="phone-mask.js"></script>
   <script src="menu.js?v=20261207-careers" defer></script>

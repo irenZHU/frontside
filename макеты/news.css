@@ -38,7 +38,6 @@
   .news-page .news-card__link:is(:hover, :focus-visible) .news-card__photo img { transform: scale(1.05); }
 }
 .news-page .news-card h3 { margin: var(--space-12) 0 0; font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.news-page .news-meta .news-status { margin: 0 0 0 auto; }
 .news-page .news-pagination {
   display: flex;
   flex-wrap: wrap;
@@ -107,8 +106,6 @@
  .news-page .news-card__text-panel h3 { font-size: 18px; line-height: 22px; }
  .news-page .news-card__excerpt { margin-top: var(--space-16); font-size: 15px; line-height: 20px; }
 }
-/* Заголовок и лид следуют общей вертикальной композиции внутренних страниц. */
-.news-page #news-title + p { margin: var(--space-24) 0 0; max-width: 680px; font-size: 18px; line-height: var(--lh-body); }
 .news-page .news-card__text-panel h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
 /* Все новости: изображение, название, анонс и действие на белом фоне. */
@@ -117,3 +114,29 @@
 .news-page .news-card__excerpt { margin-top:var(--space-16); margin-bottom:var(--space-24); }
 
 #news-grid .article-card__copy { display: flex; flex-direction: column; }
+
+.news-page .news-intro:has(.news-intro__subscribe) {
+  display: grid;
+  gap: var(--space-24);
+  align-items: end;
+}
+
+.news-intro__copy p { max-inline-size: 680px; }
+
+.news-page .news-intro .news-intro__subscribe {
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  gap: var(--space-16);
+  border: 1px solid var(--color-border-default);
+}
+
+.news-page .news-intro .news-intro__subscribe:focus-visible {
+  box-shadow: inset 0 -2px var(--color-action-primary);
+}
+
+@media (min-width: 768px) {
+  .news-page .news-intro:has(.news-intro__subscribe) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

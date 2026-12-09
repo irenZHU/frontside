@@ -2,12 +2,7 @@
   --promotion-card-gap: var(--space-24);
 }
 
-.promotions-page #promotions-title + p {
-  margin: var(--space-24) 0 0;
-  max-width: 680px;
-  font-size: 18px;
-  line-height: var(--lh-body);
-}
+.promotions-page #promotions-title + p { max-width: 680px; }
 
 .promotions-page .promotions-filters {
   --color-control-default: var(--color-surface-base);

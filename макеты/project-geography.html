@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="projects.css">
   <link rel="stylesheet" href="category-production.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="project-geography.css">
-  <link rel="stylesheet" href="бренд.css">
+  <link rel="stylesheet" href="project-geography.css?v=20261209-clusters">
+  <link rel="stylesheet" href="бренд.css?v=20261209-page-intro">
 </head>
 <body class="projects-page geography-page" id="top">
   <header class="header is-scrolled">
@@ -57,16 +57,12 @@
             <div id="geography-places" class="geography-options" role="listbox" aria-label="Города и регионы" hidden></div>
           </div>
           <div class="geography-field category-form__field geography-select">
-            <input id="geography-type" type="text" role="combobox" aria-label="Тип объекта" aria-expanded="false" aria-controls="geography-types" placeholder="Все типы объекта" autocomplete="off" readonly disabled>
-            <button id="geography-type-toggle" class="geography-select__toggle" type="button" tabindex="-1" aria-label="Показать типы объектов" aria-controls="geography-types" aria-expanded="false" disabled></button>
-            <div id="geography-types" class="geography-options" role="listbox" aria-label="Типы объектов" hidden></div>
+            <input id="geography-type" type="text" role="combobox" aria-label="Категория объекта" aria-expanded="false" aria-controls="geography-types" placeholder="Все категории" autocomplete="off" readonly disabled>
+            <button id="geography-type-toggle" class="geography-select__toggle" type="button" tabindex="-1" aria-label="Показать категории объектов" aria-controls="geography-types" aria-expanded="false" disabled></button>
+            <div id="geography-types" class="geography-options" role="listbox" aria-label="Категории объектов" hidden></div>
           </div>
           <button id="geography-reset" class="fs-link geography-reset" type="button" hidden>Сбросить</button>
         </form>
-        <div class="product-chips geography-view" role="group" aria-label="Вид результатов">
-          <button class="product-chip" type="button" aria-pressed="false" aria-controls="geography-map-view" data-geography-view="map" disabled>Карта</button>
-          <button class="product-chip" type="button" aria-pressed="false" aria-controls="geography-list-view" data-geography-view="list" disabled>Карточки</button>
-        </div>
       </div>
 
       <p id="geography-loading" class="geography-message" role="status">Загружаем проекты…</p>
@@ -78,7 +74,7 @@
 
       <div id="geography-empty" class="geography-message" hidden>
         <strong>По этим условиям ничего не найдено</strong>
-        <p>Введите другой город или измените тип объекта.</p>
+        <p>Введите другой город или выберите другую категорию.</p>
         <button class="fs-link geography-message__reset" type="button">Сбросить фильтры</button>
       </div>
 
@@ -125,6 +121,6 @@
   <script src="phone-mask.js"></script>
   <script src="menu.js?v=20261207-careers" defer></script>
   <script src="vendor/leaflet/leaflet.js" defer></script>
-  <script src="project-geography.js" defer></script>
+  <script src="project-geography.js?v=20261209-wheel-zoom" defer></script>
 </body>
 </html>

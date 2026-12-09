@@ -16,18 +16,20 @@
     const parts = input.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
     return parts ? `${parts[3]}-${parts[2]}-${parts[1]}` : '';
   };
-  const dateLabel = value => new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+  const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
+  const dateLabel = value => dateFormatter.formatToParts(new Date(value + 'T12:00:00Z'))
+    .filter(part => part.type !== 'literal')
+    .map(part => part.value)
+    .join(' ');
   const href = value => {
     const url = new URL(value,location.href);
     if (!['http:','https:'].includes(url.protocol)) throw new Error('Unsupported URL');
     return escape(url.href);
   };
   const categoryKey = value => topics.find(([key,label]) => value === key || value === label)?.[0] || 'company';
-  const meta = entry => {
-    const eventEnd = entry.eventEndDate || entry.eventDate;
-    const past = entry.category === 'events' && eventEnd && new Date(eventEnd+'T23:59:59') < new Date();
-    return `<div class="news-meta"><time datetime="${entry.date}">${escape(dateLabel(entry.date))}</time>${past ? '<span class="project-card__badges news-status"><span>Завершено</span></span>' : ''}</div>`;
-  };
+  const meta = entry => `<div class="news-meta"><time datetime="${entry.date}">${escape(dateLabel(entry.date))}</time></div>`;
   function readState() {
     const q = new URLSearchParams(location.search);
     return {page:Math.max(1,parseInt(q.get('page'),10) || 1)};

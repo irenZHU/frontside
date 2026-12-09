@@ -3,7 +3,17 @@
 const byId = id => document.getElementById('geography-' + id);
 const place = byId('place');
 const type = byId('type');
-const typeOptions = ['', 'Коммерческая недвижимость', 'Промышленные объекты', 'Инфраструктурные объекты'];
+// Категории и порядок совпадают с фильтром раздела «Проекты».
+const categoryOptions = [
+  '',
+  'Производственные объекты',
+  'Логистические центры и склады',
+  'Спортивные сооружения',
+  'Транспортная инфраструктура',
+  'Торгово-развлекательные центры',
+  'Административные и общественные здания',
+  'Разное',
+];
 const mapView = byId('map-view');
 const listView = byId('list-view');
 const preview = byId('preview');
@@ -14,22 +24,22 @@ const noPhotos = byId('no-photos');
 const reset = byId('reset');
 const mapError = byId('map-error');
 const loadError = byId('load-error');
-const switches = [...document.querySelectorAll('[data-geography-view]')];
 const desktop = matchMedia('(min-width: 768px)');
 const params = new URLSearchParams(location.search);
-const requestedView = params.get('view');
-let view = ['map', 'list'].includes(requestedView) ? requestedView : desktop.matches ? 'map' : 'list';
+const clusterRevealLimit = 10;
 let mapUnavailable = false;
 let mapRequest;
 let map;
 let markers;
 let yandexMap;
 let yandexClusters;
+let yandexPoints;
+let zoomedCluster = new Set();
+let revealedProjects = new Set();
 let selected;
 let lastMarker;
 let projects = [];
 let filtered = [];
-let listDirty = true;
 let mapDirty = true;
 let knownPlaces;
 
@@ -184,7 +194,8 @@ function projectCard(project) {
 
 function saveState() {
   const url = new URL(location.href);
-  for (const [key, value] of [['place', place.value.trim()], ['type', type.value], ['view', view]]) {
+  url.searchParams.delete('view');
+  for (const [key, value] of [['place', place.value.trim()], ['type', type.value]]) {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
@@ -238,6 +249,7 @@ function projectFacts(project) {
 }
 
 function openPreview(project, marker) {
+  zoomedCluster = new Set();
   closePreview();
   selected = project;
   lastMarker = marker;
@@ -296,17 +308,66 @@ function showCluster(members, marker) {
   if (!desktop.matches) preview.scrollIntoView({ block: 'start' });
 }
 
+function revealOnClick(members) {
+  return members.length <= clusterRevealLimit || members.some(project => zoomedCluster.has(project.id));
+}
+
+function pointsOverlap(pixels) {
+  return pixels.some(([x, y], index) =>
+    pixels.slice(0, index).some(([otherX, otherY]) => Math.hypot(x - otherX, y - otherY) < 22));
+}
+
+function openLeafletCluster(members, marker, bounds) {
+  if (bounds.getSouthWest().equals(bounds.getNorthEast())) {
+    zoomedCluster = new Set();
+    showCluster(members, marker);
+    return;
+  }
+
+  const reveal = revealOnClick(members) || map.getZoom() >= map.getMaxZoom();
+  const projectIds = new Set(members.map(project => project.id));
+  const restoreFocus = document.activeElement === marker.getElement();
+  const currentZoom = map.getZoom();
+  const fitZoom = map.getBoundsZoom(bounds, false, L.point(96, 96));
+  const zoom = Math.min(map.getMaxZoom(), Math.max(currentZoom + (reveal ? 0 : 1), fitZoom));
+  zoomedCluster = reveal ? new Set() : projectIds;
+  if (reveal) revealedProjects = projectIds;
+  closePreview();
+  map.setView(bounds.getCenter(), zoom, { animate: false });
+  if (zoom === currentZoom) renderMarkers();
+
+  if (reveal) {
+    const pixels = members.map(({ coordinates }) => {
+      const { x, y } = map.project(coordinates);
+      return [x, y];
+    });
+    if (pointsOverlap(pixels)) {
+      showCluster(members);
+      return;
+    }
+  }
+  if (restoreFocus) {
+    const firstVisible = markers.getLayers().find(pin => map.getBounds().contains(pin.getLatLng()));
+    (firstVisible?.getElement() || map.getContainer()).focus({ preventScroll: true });
+  }
+}
+
 function renderMarkers() {
   markers.clearLayers();
   const groups = [];
+  const singlePoints = [];
   for (const project of filtered) {
+    if (revealedProjects.has(project.id)) {
+      singlePoints.push({ projects: [project] });
+      continue;
+    }
     const pixel = map.project(project.coordinates);
     const group = groups.find(item => item.pixel.distanceTo(pixel) < 40);
     if (group) group.projects.push(project);
     else groups.push({ pixel, projects: [project] });
   }
 
-  for (const { projects: members } of groups) {
+  for (const { projects: members } of [...groups, ...singlePoints]) {
     const first = members[0];
     const cluster = members.length > 1;
     const bounds = L.latLngBounds(members.map(project => project.coordinates));
@@ -340,16 +401,7 @@ function renderMarkers() {
     }
     marker.on('click', () => {
       if (!cluster) openPreview(first, marker);
-      else if (map.getZoom() < map.getMaxZoom() && !bounds.getSouthWest().equals(bounds.getNorthEast())) {
-        closePreview();
-        const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom() + 1, map.getBoundsZoom(bounds, false, L.point(96, 96))));
-        const focused = document.activeElement === markerElement;
-        map.setView(bounds.getCenter(), zoom, { animate: false });
-        if (focused) {
-          const firstVisible = markers.getLayers().find(pin => map.getBounds().contains(pin.getLatLng()));
-          (firstVisible?.getElement() || map.getContainer()).focus({ preventScroll: true });
-        }
-      } else showCluster(members, marker);
+      else openLeafletCluster(members, marker, bounds);
     });
   }
 }
@@ -428,6 +480,7 @@ function renderYandexProjects() {
     placemark.events.add('click', () => openPreview(project));
     return placemark;
   });
+  yandexPoints.removeAll();
   yandexClusters.removeAll();
   yandexClusters.add(placemarks);
   if (placemarks.length === 1) {
@@ -437,12 +490,54 @@ function renderYandexProjects() {
   }
 }
 
+async function openYandexCluster(cluster) {
+  const placemarks = cluster.getGeoObjects();
+  const members = placemarks.map(placemark => placemark.properties.get('project'));
+  const bounds = cluster.getBounds();
+  const center = cluster.geometry.getCoordinates();
+  const [start, end] = bounds;
+  if (start[0] === end[0] && start[1] === end[1]) {
+    zoomedCluster = new Set();
+    showCluster(members);
+    return;
+  }
+
+  const currentZoom = yandexMap.getZoom();
+  const reveal = revealOnClick(members) || currentZoom >= 18;
+  const activeCluster = reveal ? new Set() : new Set(members.map(project => project.id));
+  zoomedCluster = activeCluster;
+  closePreview();
+  if (reveal) {
+    const previousPoints = yandexPoints.toArray();
+    yandexPoints.removeAll();
+    if (previousPoints.length) yandexClusters.add(previousPoints);
+    yandexClusters.remove(placemarks);
+    for (const placemark of placemarks) yandexPoints.add(placemark);
+  }
+
+  try {
+    await yandexMap.setBounds(bounds, { zoomMargin: 48, duration: 0 });
+    if (zoomedCluster !== activeCluster) return;
+    const zoom = Math.max(currentZoom + (reveal ? 0 : 1), yandexMap.getZoom());
+    if (zoom > yandexMap.getZoom()) await yandexMap.setCenter(center, zoom, { duration: 0 });
+    if (zoomedCluster !== activeCluster) return;
+
+    if (reveal) {
+      const projection = yandexMap.options.get('projection');
+      const pixels = members.map(project => projection.toGlobalPixels(project.coordinates, yandexMap.getZoom()));
+      if (pointsOverlap(pixels)) showCluster(members);
+    }
+  } catch (error) {
+    if (zoomedCluster === activeCluster) showCluster(members);
+  }
+}
+
 async function loadYandexMap(key) {
   const api = await loadYandexApi(key);
   const container = byId('map');
   yandexMap = new api.Map(container, { center: [55, 52], zoom: 4, controls: ['zoomControl'] });
   container.tabIndex = 0;
-  yandexMap.behaviors.disable('scrollZoom');
+  yandexMap.behaviors.enable('scrollZoom');
   yandexClusters = new api.Clusterer({
     preset: 'islands#redClusterIcons',
     clusterDisableClickZoom: true,
@@ -450,18 +545,11 @@ async function loadYandexMap(key) {
   });
   yandexClusters.events.add('click', event => {
     const cluster = event.get('target');
-    if (typeof cluster.getGeoObjects !== 'function') return;
-    const members = cluster.getGeoObjects().map(object => object.properties.get('project'));
-    const [start, end] = cluster.getBounds();
-    if (start[0] === end[0] && start[1] === end[1] || yandexMap.getZoom() >= 18) {
-      showCluster(members);
-      return;
-    }
-    closePreview();
-    const center = cluster.geometry.getCoordinates();
-    yandexMap.setCenter(center, yandexMap.getZoom() + 1, { checkZoomRange: true, duration: 0 });
+    if (typeof cluster.getGeoObjects === 'function') openYandexCluster(cluster);
   });
+  yandexPoints = new api.GeoObjectCollection();
   yandexMap.geoObjects.add(yandexClusters);
+  yandexMap.geoObjects.add(yandexPoints);
   new ResizeObserver(() => {
     if (!mapView.hidden) resizeMap();
   }).observe(container);
@@ -480,6 +568,7 @@ async function loadMap() {
         yandexMap?.destroy();
         yandexMap = undefined;
         yandexClusters = undefined;
+        yandexPoints = undefined;
         mapDirty = true;
         console.warn('Яндекс Карты недоступны. Загружаем обзорную карту.', error);
       }
@@ -488,7 +577,7 @@ async function loadMap() {
     if (!window.L) throw new Error('Leaflet');
     // The user may have selected the list while the map was loading.
     map = L.map(byId('map'), {
-      zoomControl: false, scrollWheelZoom: false, minZoom: 2, maxZoom: 13, worldCopyJump: true
+      zoomControl: false, scrollWheelZoom: true, minZoom: 2, maxZoom: 13, worldCopyJump: true
     }).setView([55, 52], 3);
     L.control.zoom({ position: 'topright', zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map);
     map.attributionControl.setPrefix(false);
@@ -529,31 +618,22 @@ async function loadMap() {
     mapUnavailable = true;
     byId('map').hidden = true;
     mapError.hidden = false;
-    switchView('list');
-    saveState();
+    renderResults();
   }
 }
 
-function switchView(next) {
-  view = next;
-  const showMap = view === 'map' && filtered.length > 0;
-  const cardProjects = view === 'list' ? filtered.filter(project => project.image) : [];
+function renderResults() {
+  const showMap = !mapUnavailable && filtered.length > 0;
   mapView.hidden = !showMap;
-  listView.hidden = cardProjects.length === 0;
-  noPhotos.hidden = view !== 'list' || !filtered.length || cardProjects.length > 0;
-  for (const button of switches) {
-    const active = button.dataset.geographyView === view;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-    button.disabled = mapUnavailable && button.dataset.geographyView === 'map';
-  }
   if (showMap) {
     mapRequest ??= loadMap();
     renderMap();
   }
-  if (view === 'list' && listDirty) {
+  if (mapUnavailable) {
+    const cardProjects = filtered.filter(project => project.image);
+    listView.hidden = !cardProjects.length;
+    noPhotos.hidden = !filtered.length || cardProjects.length > 0;
     results.replaceChildren(...cardProjects.map(projectCard));
-    listDirty = false;
   }
 }
 
@@ -561,20 +641,21 @@ function applyFilters(writeState = true) {
   const query = normalizePlace(place.value);
   const exactPlace = knownPlaces.has(query);
   filtered = projects.filter(project =>
-    (!type.value || project.type === type.value) &&
+    (!type.value || project.category === type.value || project.type === type.value) &&
     (!query || project.placeKeys.some(key => exactPlace ? key === query : key.includes(query))));
   reset.hidden = !query && !type.value;
   empty.hidden = filtered.length > 0;
+  zoomedCluster = new Set();
+  revealedProjects = new Set();
   closePreview();
-  listDirty = true;
   mapDirty = true;
-  switchView(view);
+  renderResults();
   if (writeState) saveState();
 }
 
 async function start() {
   try {
-    const data = await readJson('project-geography-data.json');
+    const data = await readJson('project-geography-data.json?v=20261209-categories');
     projects = data.map(project => ({
       ...project,
       placeKeys: project.places.map(normalizePlace)
@@ -591,9 +672,11 @@ async function start() {
   knownPlaces = new Set(placeOptions.map(normalizePlace));
   place.value = params.get('place') || '';
   const requestedType = params.get('type');
-  type.value = typeOptions.includes(requestedType) ? requestedType : '';
+  // Ранее сохранённые ссылки продолжают фильтровать по исходному типу объекта.
+  const knownType = categoryOptions.includes(requestedType) || projects.some(project => project.type === requestedType);
+  type.value = knownType ? requestedType : '';
   const closePlaceOptions = setupDropdown(place, placeOptions.sort((a, b) => a.localeCompare(b, 'ru')));
-  const closeTypeOptions = setupDropdown(type, typeOptions);
+  const closeTypeOptions = setupDropdown(type, categoryOptions);
   place.addEventListener('input', () => applyFilters());
   const closeFilters = () => {
     closePlaceOptions();
@@ -616,12 +699,6 @@ async function start() {
   preview.addEventListener('keydown', event => {
     if (event.key === 'Escape') closePreview(true);
   });
-  for (const button of switches) {
-    button.addEventListener('click', () => {
-      switchView(button.dataset.geographyView);
-      saveState();
-    });
-  }
   applyFilters(false);
 }
 

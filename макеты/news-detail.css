@@ -184,3 +184,25 @@
     margin-top: var(--space-12);
   }
 }
+
+
+.news-detail-page .news-detail__annotation {
+  margin: var(--space-24) 0 0;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+@media (min-width: 768px) {
+  .news-detail-page .news-detail .news-intro h1 {
+    font-size: var(--fs-slogan);
+    line-height: var(--lh-slogan);
+  }
+}
+
+@media (min-width: 1024px) {
+  .news-detail-page .news-detail .news-intro .news-detail__annotation {
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+  }
+}
