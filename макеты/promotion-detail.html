@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PRO-ARTVISION. Фасадный прорыв — Frontside</title>
+  <title>Отдых в Доброграде! — Frontside</title>
   <meta name="description" content="Конкурс для архитекторов и проектировщиков. Условия участия в PRO-ARTVISION и регистрация.">
   <link rel="preload" href="fonts/SolomonSans-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,8 @@
   <link rel="stylesheet" href="projects.css">
   <link rel="stylesheet" href="category-production.css">
   <link rel="stylesheet" href="news.css?v=20261209-page-intro">
-  <link rel="stylesheet" href="news-detail.css?v=20261126-related">
-  <link rel="stylesheet" href="articles.css?v=20261209-page-intro">
-  <link rel="stylesheet" href="promotion-detail.css">
+  <link rel="stylesheet" href="news-detail.css?v=20261210-editorial-width">
+  <link rel="stylesheet" href="promotion-detail.css?v=20261210-column-alignment-divider">
   <link rel="stylesheet" href="бренд.css?v=20261209-page-intro">
 </head>
 <body class="projects-page news-page news-detail-page" id="top">
@@ -40,52 +39,49 @@
     <nav class="container breadcrumbs" aria-label="Хлебные крошки">
       <a href="client-home.html">Главная</a>
       <a href="promotions.html">Акции и&nbsp;события</a>
-      <span aria-current="page">PRO-ARTVISION</span>
+      <span aria-current="page">Отдых в&nbsp;Доброграде!</span>
     </nav>
-    <div class="container news-detail-layout">
-      <div class="news-detail__back">
-        <a class="category-systems__more" href="promotions.html">Назад</a>
+    <section class="container promotion-hero" aria-labelledby="promotion-title">
+      <div class="promotion-hero__banner">
+        <img class="promotion-hero__photo" src="img/promotions/dobrograd-grand.jpg" width="1200" height="800" alt="Гранд-отель в Доброграде" fetchpriority="high">
+        <h1 class="promotion-hero__title" id="promotion-title">Отдых в&nbsp;Доброграде!</h1>
       </div>
-      <article class="news-detail" aria-labelledby="promotion-title">
-        <header class="news-intro">
-          <h1 id="promotion-title">PRO-ARTVISION. Фасадный прорыв</h1>
-          <p>Конкурс Frontside для&nbsp;архитекторов и&nbsp;проектировщиков</p>
-        </header>
-        <img class="article-detail__cover" src="img/promotions/dobrograd-grand.jpg" width="1200" height="800" alt="Гранд-отель в Доброграде" fetchpriority="high">
-        <div class="news-detail__text">
-          <h2>Условия участия</h2>
-          <p>Разработайте фасад с&nbsp;архитектурным тиснением ARTVISION. Чтобы выполнить условия конкурса, согласуйте эскизный проект или получите заключение экспертизы.</p>
-          <h2>Приз для&nbsp;победителей</h2>
-          <p>Первые три участника, выполнившие условия, получат выходные на&nbsp;двоих в&nbsp;Доброграде или в&nbsp;аналогичном отеле с&nbsp;учётом региона участника.</p>
-          <p><a class="fs-link" href="#registration-form">Перейти к&nbsp;регистрации</a></p>
-        </div>
-      </article>
-    </div>
-    <section class="category-form" id="registration-form" aria-labelledby="registration-title">
-      <div class="container category-form__card">
-        <div class="category-form__intro">
+      <div class="promotion-hero__copy">
+        <h2>PRO-ARTVISION. Фасадный прорыв</h2>
+        <p class="promotion-hero__description">Спроектируйте фасад с&nbsp;тиснением ARTVISION. Первые три архитектора или&nbsp;проектировщика, выполнившие условия конкурса, получат выходные на&nbsp;двоих в&nbsp;Доброграде или&nbsp;аналогичном отеле.</p>
+        <dl class="promotion-hero__conditions">
           <div>
-            <h2 id="registration-title">Регистрация на&nbsp;конкурс</h2>
-            <p>Заполните контактные данные, чтобы подать заявку на&nbsp;PRO-ARTVISION.</p>
-            <p><a class="fs-link" href="https://frontside.ru/akcii-i-sobytiya/pro-artvision-fasadnyy-proryv/#registration-form">Регистрация на&nbsp;сайте Frontside</a></p>
+            <dt>Участники</dt>
+            <dd>Архитекторы и&nbsp;проектировщики.</dd>
           </div>
-          <dl class="category-form__contacts">
-            <div><dt>Телефон</dt><dd><a href="tel:+74956428091">+7 (495) 642-80-91</a></dd></div>
-            <div><dt>Почта</dt><dd><a href="mailto:info@frontside.ru">info@frontside.ru</a></dd></div>
-          </dl>
-        </div>
+          <div>
+            <dt>Задача</dt>
+            <dd>Разработать проект фасада с&nbsp;тиснением ARTVISION.</dd>
+          </div>
+          <div>
+            <dt>Условия победы</dt>
+            <dd>Согласовать эскизный проект или получить заключение экспертизы.</dd>
+          </div>
+          <div>
+            <dt>Приз</dt>
+            <dd>Первые три участника, выполнившие условия, получат выходные на&nbsp;двоих в&nbsp;Доброграде или в&nbsp;аналогичном отеле в&nbsp;зависимости от&nbsp;региона.</dd>
+          </div>
+        </dl>
+      </div>
+      <section class="promotion-registration category-form" id="registration-form" aria-labelledby="registration-title">
+        <h2 id="registration-title">Регистрация на&nbsp;конкурс</h2>
         <form class="category-form__form" method="post">
-          <label class="category-form__field"><span class="visually-hidden">Имя</span><input type="text" name="name" required placeholder="Имя" autocomplete="name"></label>
-          <label class="category-form__field"><span class="visually-hidden">Телефон</span><input type="tel" name="phone" required placeholder="+7 Телефон" autocomplete="tel"></label>
+          <label class="category-form__field"><span class="visually-hidden">Фамилия, имя и отчество</span><input type="text" name="name" required placeholder="Фамилия, имя и отчество" autocomplete="name"></label>
           <label class="category-form__field"><span class="visually-hidden">Название компании</span><input type="text" name="company" required placeholder="Название компании" autocomplete="organization"></label>
+          <label class="category-form__field"><span class="visually-hidden">Телефон</span><input type="tel" name="phone" required placeholder="Телефон" autocomplete="tel"></label>
           <label class="category-form__field"><span class="visually-hidden">Эл. почта</span><input type="email" name="email" placeholder="Эл. почта" autocomplete="email" required></label>
-          <label class="category-form__field"><span class="visually-hidden">Комментарий</span><textarea name="comment" rows="2" placeholder="Комментарий"></textarea></label>
+          <label class="category-form__field"><span class="visually-hidden">Комментарий (необязательно)</span><textarea name="comment" rows="2" placeholder="Комментарий (необязательно)"></textarea></label>
           <label class="category-form__agree"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://frontside.ru/privacy/" target="_blank" rel="noopener">Политикой конфиденциальности и обработки персональных данных</a></span></label>
           <label class="category-form__agree"><input type="checkbox" name="newsletter"><span>Хочу получать новости, приглашения и&nbsp;предложения Frontside. От&nbsp;рассылки можно отписаться в&nbsp;любой момент.</span></label>
           <button class="category-form__submit" type="submit"><span>Зарегистрироваться</span><svg class="fs-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></button>
           <p class="promotion-registration__status" role="status" hidden>Для отправки заявки воспользуйтесь формой на&nbsp;<a class="fs-link" href="https://frontside.ru/akcii-i-sobytiya/pro-artvision-fasadnyy-proryv/#registration-form">сайте Frontside</a>.</p>
         </form>
-      </div>
+      </section>
     </section>
   </main>
 <footer class="footer">

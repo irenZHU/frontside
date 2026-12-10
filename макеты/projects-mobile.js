@@ -40,6 +40,7 @@
     const catalog = layout?.querySelector(':scope > .catalog');
     const filterGroups = sidebar ? [...sidebar.querySelectorAll(':scope > .filter-group')] : [];
     const chips = catalog?.querySelector('.product-chips');
+    const search = catalog?.querySelector('.section-search');
     const statusBar = catalog?.querySelector('.filter-status-bar');
     if (!layout || !sidebar || !catalog || !filterGroups.length || !chips || !statusBar) return;
 
@@ -50,6 +51,8 @@
     sidebar.insertBefore(categoryAnchor, filterGroups[0]);
     chips.before(systemsAnchor);
     statusBar.before(statusAnchor);
+    const searchAnchor = document.createComment('Поиск проектов');
+    search?.before(searchAnchor);
 
     const panel = document.createElement('div');
     panel.className = 'mobile-filter-panel';
@@ -99,6 +102,7 @@
       if (mobile.matches) {
         filterGroups.forEach(group => categoryContent.append(group));
         controls.append(chips);
+        if (search) panel.prepend(search);
         panel.append(statusBar);
         layout.insertBefore(panel, sidebar);
         document.documentElement.dataset.projectsMobileDrawers = 'ready';
@@ -106,6 +110,7 @@
         filterGroups.forEach(group => categoryAnchor.before(group));
         systemsAnchor.before(chips);
         statusAnchor.before(statusBar);
+        if (search) searchAnchor.before(search);
         panel.remove();
         delete document.documentElement.dataset.projectsMobileDrawers;
       }

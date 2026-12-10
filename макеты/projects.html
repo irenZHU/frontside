@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="стиль.css">
-  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="projects.css?v=20261210-project-search-tablet">
   <link rel="stylesheet" href="category-production.css">
+  <link rel="stylesheet" href="section-search.css?v=20261210-underlined-field">
   <link rel="stylesheet" href="бренд.css?v=20261209-page-intro">
 </head>
 <body class="projects-page catalog-page" id="top">
@@ -56,7 +57,32 @@
           <details class="filter-group" data-category="Административные и общественные здания"><summary><span>Административные и общественные здания</span><b>⌄</b></summary><label><input type="radio" name="subcategory-6" value="Офисные здания">Офисные здания</label><label><input type="radio" name="subcategory-6" value="Административные здания">Административные здания</label><label><input type="radio" name="subcategory-6" value="Медицинские учреждения">Медицинские учреждения</label></details>
           <details class="filter-group" data-category="Разное"><summary><span>Разное</span><b>⌄</b></summary><label><input type="radio" name="subcategory-7" value="ЦОД">ЦОД</label><label><input type="radio" name="subcategory-7" value="Объекты энергетики">Объекты энергетики</label><label><input type="radio" name="subcategory-7" value="Экспоцентры">Экспоцентры</label></details>
         </aside>
-        <div class="catalog"><div class="product-filter-bar"><div class="products" aria-label="Фильтр систем"><div class="products__meta"><span>Системы</span></div><div class="product-chips" role="group" aria-label="Выбор системы"><button type="button" class="product-chip is-active" data-product-filter="all" aria-pressed="true">Все</button><button type="button" class="product-chip" data-product-filter="fronttop" aria-pressed="false">FRONTTOP</button><button type="button" class="product-chip" data-product-filter="frontbase" aria-pressed="false">FRONTBASE</button><button type="button" class="product-chip" data-product-filter="unique" aria-pressed="false">UNIQUE</button><button type="button" class="product-chip" data-product-filter="aesthetic" aria-pressed="false">AESTHETIC</button></div></div></div><div class="filter-status-bar"><div class="selected-filters" data-selected-filters aria-live="polite"></div><button type="button" data-reset hidden>Сбросить</button></div><div id="category-groups"></div>
+        <div class="catalog">
+          <div class="product-filter-bar">
+            <div class="products" aria-label="Фильтр систем">
+              <div class="products__meta"><span>Системы</span></div>
+              <div class="product-chips" role="group" aria-label="Выбор системы">
+                <button type="button" class="product-chip is-active" data-product-filter="all" aria-pressed="true">Все</button>
+                <button type="button" class="product-chip" data-product-filter="fronttop" aria-pressed="false">FRONTTOP</button>
+                <button type="button" class="product-chip" data-product-filter="frontbase" aria-pressed="false">FRONTBASE</button>
+                <button type="button" class="product-chip" data-product-filter="unique" aria-pressed="false">UNIQUE</button>
+                <button type="button" class="product-chip" data-product-filter="aesthetic" aria-pressed="false">AESTHETIC</button>
+              </div>
+            </div>
+            <form class="section-search" role="search" aria-label="Поиск по проектам">
+              <div class="section-search__field">
+                <label for="project-search" class="visually-hidden">Название проекта</label>
+                <input class="section-search__input" type="search" id="project-search" placeholder="Поиск по проектам" autocomplete="off" enterkeyhint="search" aria-controls="category-groups">
+                <button class="section-search__clear" type="reset" aria-label="Очистить поиск" hidden>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+                </button>
+                <button class="section-search__submit" type="submit" hidden>Искать</button>
+              </div>
+            </form>
+          </div>
+          <div class="filter-status-bar"><div class="selected-filters" data-selected-filters aria-live="polite"></div><button type="button" data-reset hidden>Сбросить</button></div>
+          <p class="projects-search-status" role="status" data-projects-search-status></p>
+          <div id="category-groups"></div>
           <div class="projects-empty-state" data-projects-empty role="status" hidden>
             <strong>Ничего не найдено</strong>
             <span>Измените условия фильтра или сбросьте их.</span>
@@ -481,7 +507,23 @@
     const emptyState = projectsSection.querySelector('[data-projects-empty]');
     const productsBar = document.querySelector('.product-filter-bar');
     const filtersStatusBar = document.querySelector('.filter-status-bar');
+    const searchForm = projectsSection.querySelector('.section-search');
+    const searchInput = searchForm.querySelector('input');
+    const clearSearch = searchForm.querySelector('button[type="reset"]');
+    const submitSearch = searchForm.querySelector('button[type="submit"]');
+    const searchStatus = projectsSection.querySelector('[data-projects-search-status]');
+    const normalizeSearch = value => value.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const projectCards = [...projectsSection.querySelectorAll('#category-groups .project-item')].map(card => {
+      const title = card.querySelector('.project-card__name').textContent.trim();
+      return { card, title, searchTitle: normalizeSearch(title) };
+    });
     let selectedProducts = new Set();
+    let submittedQuery = '';
+    function syncSearchActions() {
+      const hasText = searchInput.value.trim().length > 0;
+      clearSearch.hidden = !hasText;
+      submitSearch.hidden = !hasText;
+    }
     function syncStickyFilters(){
       const isActive = projectsSection.classList.contains('has-active-filters');
       projectsSection.style.setProperty('--sticky-products-height', `${productsBar.offsetHeight}px`);
@@ -489,26 +531,37 @@
     }
     function applyFilters(){
       const isAll = selectedProducts.size === 0;
-      const cards = [...document.querySelectorAll('.project-item')];
+      const searchWords = submittedQuery ? submittedQuery.split(' ') : [];
+      const isSearching = searchWords.length > 0;
+      syncSearchActions();
       const selectedSubcategories = new Set([...document.querySelectorAll('.filter-group input:checked')].map(input => input.value));
       const filtering = !isAll || selectedSubcategories.size > 0;   // без фильтров — по три карточки, с фильтром — все подходящие проекты
-      cards.forEach(card => {
-        const matchesSubcategory = selectedSubcategories.has(card.dataset.subcategory) || (selectedSubcategories.has('Холодильные склады') && card.querySelector('strong')?.textContent === 'Логистический комплекс «Быково»');
+      projectCards.forEach(({ card, title, searchTitle }) => {
+        if (isSearching) {
+          card.hidden = !searchWords.every(word => searchTitle.includes(word));
+          return;
+        }
+        const matchesSubcategory = selectedSubcategories.has(card.dataset.subcategory) || (selectedSubcategories.has('Холодильные склады') && title === 'Логистический комплекс «Быково»');
         card.hidden = (!filtering && card.hasAttribute('data-extra')) || (!isAll && !card.dataset.product.split(' ').some(key => selectedProducts.has(key))) || (selectedSubcategories.size > 0 && !matchesSubcategory);
       });
       document.querySelectorAll('.project-group').forEach(group => group.hidden = ![...group.querySelectorAll('.project-item')].some(card => !card.hidden));
-      emptyState.hidden = cards.some(card => !card.hidden);
+      const resultCount = projectCards.filter(({ card }) => !card.hidden).length;
+      emptyState.hidden = resultCount > 0;
+      const status = isSearching && resultCount > 0 ? 'Найдено среди всех проектов — ' + resultCount : '';
+      if (searchStatus.textContent !== status) searchStatus.textContent = status;
       // Для ЦОД доступна подборка систем, а не карточки реализованных объектов.
-      const showDataCenters = selectedSubcategories.has('ЦОД');
+      const showDataCenters = !isSearching && selectedSubcategories.has('ЦОД');
       emptyState.querySelector('strong').textContent = showDataCenters ? 'Фасады зданий ЦОД и дата-центров' : 'Ничего не найдено';
-      emptyState.querySelector('span').textContent = showDataCenters ? 'Фасадные системы и решения для ЦОД представлены на странице подкатегории.' : 'Измените условия фильтра или сбросьте их.';
+      emptyState.querySelector('span').textContent = isSearching
+        ? 'Уточните название проекта или очистите поле поиска.'
+        : showDataCenters ? 'Фасадные системы и решения для ЦОД представлены на странице подкатегории.' : 'Измените условия фильтра или сбросьте их.';
       emptyState.querySelector('[data-empty-subcategory]').hidden = !showDataCenters;
       // Выбрана подкатегория — шапка категории становится шапкой подкатегории:
       // заголовок и описание подкатегории; бейдж подкатегории на карточках скрыт
       document.querySelectorAll('.project-group').forEach(group => {
         const name = group.dataset.category, group_ = groups.find(item => item[0] === name);
         const subs = [...document.querySelectorAll(`.filter-group[data-category="${name}"] input:checked`)].map(input => input.value);
-        const isSub = subs.length > 0, single = subs.length === 1 ? subs[0] : null;
+        const isSub = !isSearching && subs.length > 0, single = isSub && subs.length === 1 ? subs[0] : null;
         const title = group.querySelector('[data-group-title]'), arrow = group.querySelector('[data-group-arrow]');
         group.classList.toggle('is-subcategory', isSub);
         title.textContent = isSub ? subs.join(' · ') : name;
@@ -526,6 +579,26 @@
 
       requestAnimationFrame(syncStickyFilters);
     }
+    searchForm.addEventListener('submit', event => {
+      event.preventDefault();
+      submittedQuery = normalizeSearch(searchInput.value);
+      applyFilters();
+    });
+    searchForm.addEventListener('reset', event => {
+      event.preventDefault();
+      searchInput.value = '';
+      submittedQuery = '';
+      applyFilters();
+      searchInput.focus();
+    });
+    searchInput.addEventListener('input', () => {
+      if (!searchInput.value.trim() && submittedQuery) {
+        submittedQuery = '';
+        applyFilters();
+        return;
+      }
+      syncSearchActions();
+    });
     productButtons.forEach(button => button.addEventListener('click', () => {const key=button.dataset.productFilter;if(key==='all') selectedProducts.clear();else {selectedProducts.has(key)?selectedProducts.delete(key):selectedProducts.add(key);}applyFilters();}));
     // Подкатегория — одиночный выбор внутри категории (своя группа радио у каждой); повторный клик по выбранной снимает выбор
     document.querySelectorAll('.filter-group input').forEach(input => {
@@ -544,6 +617,6 @@
 
   <script src="seo-collapse.js" defer></script>
   <script src="menu.js?v=20261207-careers" defer></script>
-  <script src="projects-mobile.js" defer></script>
+  <script src="projects-mobile.js?v=20261210-project-search" defer></script>
 </body>
 </html>
