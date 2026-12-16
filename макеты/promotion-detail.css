@@ -48,7 +48,8 @@
 .promotion-hero__copy { max-inline-size: var(--promotion-copy-width); }
 
 .promotion-hero__title,
-.promotion-hero__copy h2 {
+.promotion-hero__copy h2,
+.promotion-hero .promotion-registration .category-form__intro h2 {
   margin: 0;
   font: 500 var(--fs-h2)/var(--lh-h2) var(--font-head);
   letter-spacing: -.03em;
@@ -62,15 +63,6 @@
   gap: var(--space-8);
   justify-items: start;
   padding: var(--promotion-panel-padding);
-}
-
-.promotion-hero__status {
-  padding: var(--space-4) var(--space-8);
-  border-radius: 999px;
-  background: var(--color-control-active);
-  color: var(--color-control-on-active);
-  font-size: var(--fs-ui);
-  line-height: var(--lh-ui);
 }
 
 .promotion-hero__title {
@@ -113,9 +105,15 @@
 
 .promotion-registration.category-form::before { content: none; }
 
-.promotion-registration h2 {
-  margin: 0 0 var(--space-16);
-  font: 500 var(--fs-h3)/var(--lh-h3) var(--font-head);
+.promotion-hero .promotion-registration .category-form__intro {
+  margin-block-end: var(--space-16);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.promotion-hero .promotion-registration .category-form__intro h2 {
+  text-transform: none;
 }
 
 .promotion-hero .promotion-registration .category-form__form {
@@ -141,7 +139,7 @@
 
   .promotion-hero__copy,
   .promotion-hero .promotion-registration.category-form {
-    align-self: first baseline;
+    align-self: start;
   }
 }
 

@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="category-production.css">
   <link rel="stylesheet" href="news.css?v=20261209-page-intro">
   <link rel="stylesheet" href="news-detail.css?v=20261210-editorial-width">
-  <link rel="stylesheet" href="promotion-detail.css?v=20261216-registration">
-  <link rel="stylesheet" href="бренд.css?v=20261209-page-intro">
+  <link rel="stylesheet" href="promotion-detail.css?v=20261216-registration-kit">
+  <link rel="stylesheet" href="бренд.css?v=20261216-registration-kit">
 </head>
 <body class="projects-page news-page news-detail-page" id="top">
   <header class="header is-scrolled">
@@ -45,7 +45,7 @@
       <div class="promotion-hero__banner">
         <img class="promotion-hero__photo" src="img/promotions/dobrograd-grand.jpg" width="1200" height="800" alt="Гранд-отель в Доброграде" fetchpriority="high">
         <div class="promotion-hero__caption">
-          <span class="promotion-hero__status">Активна</span>
+          <div class="project-card__badges"><span class="promotion-status--active">Активна</span></div>
           <h1 class="promotion-hero__title" id="promotion-title">Отдых в&nbsp;Доброграде!</h1>
         </div>
       </div>
@@ -72,8 +72,13 @@
         </dl>
       </div>
       <section class="promotion-registration category-form" id="registration-form" aria-labelledby="registration-title">
-        <h2 id="registration-title">Регистрируйтесь сейчас</h2>
-        <form class="category-form__form" method="post">
+        <div class="category-form__intro">
+          <div>
+            <h2 id="registration-title">Регистрируйтесь сейчас</h2>
+            <p id="registration-description">Пожалуйста, заполните контактные данные и отправьте заявку</p>
+          </div>
+        </div>
+        <form class="category-form__form" method="post" aria-labelledby="registration-title" aria-describedby="registration-description">
           <label class="category-form__field"><span class="visually-hidden">Фамилия, имя и отчество</span><input type="text" name="name" required placeholder="Фамилия, имя и отчество" autocomplete="name"></label>
           <label class="category-form__field"><span class="visually-hidden">Название компании</span><input type="text" name="company" required placeholder="Название компании" autocomplete="organization"></label>
           <label class="category-form__field"><span class="visually-hidden">Телефон</span><input type="tel" name="phone" required placeholder="Телефон" autocomplete="tel"></label>

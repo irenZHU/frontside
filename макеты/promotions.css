@@ -113,12 +113,6 @@
   color: var(--color-text-secondary);
 }
 
-.promotions-page .promotion-card__badges > .promotion-status--active {
-  background: var(--color-control-active);
-  border-color: var(--color-control-active);
-  color: var(--color-control-on-active);
-}
-
 .promotions-page .promotion-card__link {
   position: relative;
   isolation: isolate;
