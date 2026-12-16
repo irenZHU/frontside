@@ -526,8 +526,7 @@ dialog.careers-dialog {
   }
 
   .careers-values__photo {
-    width: max(53%, min(100%, 240px));
-    aspect-ratio: 4 / 5;
+    width: 88%;
   }
 
   .careers-values__list {

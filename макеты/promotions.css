@@ -85,6 +85,13 @@
   line-height: var(--lh-body);
 }
 
+.promotions-page .promotion-feature__register,
+.promotions-page .promotion-feature__register:is(:hover, :focus-visible) {
+  --color-control-default: var(--color-action-primary);
+  --color-control-hover: var(--color-action-primary-hover);
+  color: var(--color-action-on-primary);
+}
+
 .promotions-page .promotion-feature__register {
   position: relative;
   width: fit-content;
