@@ -55,11 +55,30 @@
   overflow-wrap: anywhere;
 }
 
-.promotion-hero__title {
+.promotion-hero__caption {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: var(--space-8);
+  justify-items: start;
   padding: var(--promotion-panel-padding);
+}
+
+.promotion-hero__status {
+  padding: var(--space-4) var(--space-8);
+  border-radius: 999px;
+  background: var(--color-control-active);
+  color: var(--color-control-on-active);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+}
+
+.promotion-hero__title {
   color: var(--color-text-inverse);
+}
+
+.promotion-hero__copy {
+  color: var(--color-text-primary);
 }
 
 .promotion-hero__description {

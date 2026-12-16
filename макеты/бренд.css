@@ -1582,6 +1582,7 @@ body.has-site-menu::before { content: ""; position: fixed; inset: var(--header-h
 @media (min-width: 768px) {
   .catalog-page #solutions { padding-bottom: var(--space-section-surface); }
   .catalog-page #projects { padding-top: var(--space-section-surface); }
+  .catalog-page--compact-projects #projects { padding-top: var(--space-64); }
 }
 
 /* Категория, 1440: при смене фона по 100 px с каждой стороны; на одном фоне — 100 px суммарно. */

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="projects.css?v=20261210-project-search-tablet">
   <link rel="stylesheet" href="category-production.css">
   <link rel="stylesheet" href="section-search.css?v=20261210-underlined-field">
-  <link rel="stylesheet" href="бренд.css?v=20261209-page-intro">
+  <link rel="stylesheet" href="бренд.css?v=20261216-project-spacing">
 </head>
 <body class="projects-page catalog-page" id="top">
   <header class="header is-scrolled">
@@ -123,6 +123,9 @@
   </footer>
 
   <script>
+    if (new URLSearchParams(window.location.search).get('spacing') === 'compact') {
+      document.body.classList.add('catalog-page--compact-projects');
+    }
     const groups = [
       ['Производственные объекты','Заводы, технопарки и объекты Light Industrial: фасады для производственных корпусов с высокими эксплуатационными нагрузками и выразительной индустриальной архитектурой.',['Завод смазочных материалов TOTAL','Кабельный завод «Вектор»','Свердловский экспериментальный механический завод','Технопарк «Орбита»']],
       ['Логистические центры и склады','Распределительные центры, складские комплексы и терминалы: решения для протяжённых фасадов большой площади, быстрого монтажа и интенсивной эксплуатации.',['Логистический комплекс «Быково»','Распределительный центр «Магистраль»','Складской комплекс нового поколения','Мультитемпературный склад «Фреш-Лайн»']],
