@@ -48,8 +48,7 @@
 .promotion-hero__copy { max-inline-size: var(--promotion-copy-width); }
 
 .promotion-hero__title,
-.promotion-hero__copy h2,
-.promotion-hero .promotion-registration .category-form__intro h2 {
+.promotion-hero__copy h2 {
   margin: 0;
   font: 500 var(--fs-h2)/var(--lh-h2) var(--font-head);
   letter-spacing: -.03em;
@@ -113,6 +112,8 @@
 }
 
 .promotion-hero .promotion-registration .category-form__intro h2 {
+  font: 500 var(--fs-h3)/var(--lh-h3) var(--font-head);
+  letter-spacing: normal;
   text-transform: none;
 }
 

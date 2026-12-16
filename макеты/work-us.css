@@ -596,6 +596,16 @@ dialog.careers-dialog {
   }
 }
 
+@media (min-width: 1024px) {
+  .careers-values h2 span {
+    display: inline;
+  }
+
+  .careers-values__aside {
+    gap: calc(var(--lh-h2) + var(--space-40) - var(--lh-ui));
+  }
+}
+
 @media (min-width: 1181px) {
   .careers-vacancies {
     display: grid;
