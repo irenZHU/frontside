@@ -166,7 +166,6 @@
 
 .geography-map-view {
   display: grid;
-  row-gap: var(--space-16);
   background: var(--color-surface-base);
 }
 
@@ -219,11 +218,24 @@
   color: var(--brand-white);
 }
 
+.geography-marker--yandex {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
 .geography-marker__dot {
-  width: 16px;
-  height: 16px;
-  outline: 2px solid var(--color-surface-base);
-  transform: rotate(45deg);
+  width: 40px;
+  height: 40px;
+  clip-path: circle(50%);
+}
+
+.geography-marker__dot::before {
+  content: "";
+  width: 24px;
+  height: 31px;
+  background: var(--color-surface-base);
+  mask: url("img/logo.png") center / contain no-repeat;
 }
 
 .geography-marker__cluster {
@@ -234,13 +246,8 @@
   font: 500 var(--fs-ui)/var(--lh-ui) var(--font-text);
 }
 
-.geography-marker:is(:hover, :focus-visible, .is-selected) :is(.geography-marker__dot, .geography-marker__cluster) {
+.geography-marker:is(:hover, :focus-visible) .geography-marker__cluster {
   background: var(--color-text-primary);
-}
-
-.geography-marker.is-selected .geography-marker__dot {
-  width: 21px;
-  height: 21px;
 }
 
 .geography-map .leaflet-tooltip {
@@ -248,90 +255,6 @@
   border: 1px solid var(--color-border-default);
   box-shadow: none;
   font-family: var(--font-text);
-}
-
-.geography-preview {
-  min-width: 0;
-  scroll-margin-block-start: calc(var(--header-height) + var(--space-16));
-  background: var(--color-surface-base);
-  border: 1px solid var(--color-border-default);
-}
-
-.geography-preview__card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-}
-
-.geography-preview__image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.geography-preview__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-12);
-  min-width: 0;
-  padding: var(--space-24);
-}
-
-.geography-preview__body h2 {
-  margin: 0;
-  padding-right: var(--space-24);
-  font: 500 var(--fs-h3)/var(--lh-h3) var(--font-head);
-  letter-spacing: -.25px;
-}
-
-.geography-preview__facts {
-  display: grid;
-  gap: var(--space-8);
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  overflow-wrap: anywhere;
-}
-
-.geography-preview__facts dt,
-.geography-preview__facts dd {
-  display: inline;
-  margin: 0;
-}
-
-.geography-preview__facts dt {
-  color: var(--color-text-primary);
-  font-weight: 600;
-}
-
-.geography-preview__link {
-  margin-block-start: auto;
-}
-
-.geography-preview__close {
-  position: absolute;
-  z-index: 1;
-  top: var(--space-8);
-  right: var(--space-8);
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  background: var(--color-surface-base);
-  color: var(--color-text-primary);
-  font: 500 24px/1 var(--font-text);
-  cursor: pointer;
-}
-
-.geography-preview__close:hover {
-  background: var(--color-surface-subtle);
 }
 
 .geography-results {
@@ -364,7 +287,7 @@
   overflow-wrap: anywhere;
 }
 
-.geography :is(.fs-link, .geography-preview__close, .project-card, .project-card__name, .geography-marker):focus-visible {
+.geography :is(.fs-link, .project-card, .project-card__name, .geography-marker):focus-visible {
   outline: 2px solid var(--color-text-primary);
   outline-offset: 2px;
 }
@@ -381,17 +304,12 @@
   }
 
   .geography-toolbar {
-    margin-block: var(--space-40) var(--space-24);
+    margin-block: var(--space-24);
   }
 
   .geography-filters {
     grid-template-columns: minmax(0, 330px) minmax(0, 274px) max-content;
     gap: var(--space-16);
-  }
-
-  .geography .geography-reset[hidden] {
-    display: block;
-    visibility: hidden;
   }
 
   .geography-map {
@@ -411,30 +329,6 @@
 @media (min-width: 1024px) {
   .geography-results {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 960px) {
-  .geography-map-view:has(.geography-preview:not([hidden])) {
-    grid-template-columns: minmax(0, 1fr) minmax(290px, 26%);
-  }
-
-  .geography-map {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .geography-preview {
-    grid-column: 2;
-    grid-row: 1;
-    min-height: 0;
-  }
-}
-
-@media (min-width: 1601px) {
-  .geography-preview__facts {
-    font-size: 18px;
-    line-height: 26px;
   }
 }
 
@@ -479,16 +373,6 @@
   text-transform: uppercase;
 }
 
-.geography-cluster-list {
-  display: grid;
-  max-block-size: min(360px, 50svh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  justify-items: start;
-  gap: var(--space-12);
-}
-
-.geography-cluster-list button,
 .geography-message__reset {
   max-width: 100%;
   padding: 0;
@@ -533,3 +417,86 @@
     transition: none;
   }
 }
+
+@media (min-width: 1181px) {
+  .geography-intro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-24);
+    margin-block-end: var(--space-24);
+  }
+
+  .geography-toolbar {
+    flex: 0 1 620px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .geography-filters {
+    grid-template-columns: minmax(0, 330fr) minmax(0, 274fr) auto;
+  }
+
+  .geography-filters:has(.geography-reset[hidden]) {
+    grid-template-columns: minmax(0, 330fr) minmax(0, 274fr);
+  }
+}
+
+.geography-marker:is(:hover, :focus-visible, .is-hovered) .geography-marker__dot {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .geography-marker__dot { transition: transform .18s ease-out; }
+}
+
+.geography-marker-preview {
+  position: fixed;
+  z-index: 110;
+  display: flex;
+  width: min(320px, calc(100vw - 16px));
+  box-sizing: border-box;
+  block-size: 160px;
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+  box-shadow: 0 8px 24px var(--color-shadow-soft);
+  text-decoration: none;
+}
+
+.geography-marker-preview[hidden] { display: none; }
+
+.geography-marker-preview:any-link strong {
+  text-decoration: underline;
+  text-decoration-color: var(--color-action-primary);
+  text-underline-offset: 4px;
+}
+
+.geography-marker-preview:any-link:is(:hover, :focus-visible) strong {
+  color: var(--color-text-accent);
+}
+
+.geography-marker-preview:focus-visible {
+  outline: 2px solid var(--color-action-primary);
+  outline-offset: 2px;
+}
+
+.geography-marker-preview img {
+  flex: none;
+  inline-size: 112px;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.geography-marker-preview__copy {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  overflow: auto;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12);
+  overflow-wrap: anywhere;
+  font: 500 var(--fs-ui)/var(--lh-ui) var(--font-text);
+}
+
+.geography-marker-preview__copy span { color: var(--color-text-secondary); }

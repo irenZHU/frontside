@@ -16,7 +16,6 @@ const categoryOptions = [
 ];
 const mapView = byId('map-view');
 const listView = byId('list-view');
-const preview = byId('preview');
 const results = byId('results');
 const loading = byId('loading');
 const empty = byId('empty');
@@ -24,7 +23,6 @@ const noPhotos = byId('no-photos');
 const reset = byId('reset');
 const mapError = byId('map-error');
 const loadError = byId('load-error');
-const desktop = matchMedia('(min-width: 768px)');
 const params = new URLSearchParams(location.search);
 const clusterRevealLimit = 10;
 let mapUnavailable = false;
@@ -36,8 +34,6 @@ let yandexClusters;
 let yandexPoints;
 let zoomedCluster = new Set();
 let revealedProjects = new Set();
-let selected;
-let lastMarker;
 let projects = [];
 let filtered = [];
 let mapDirty = true;
@@ -207,145 +203,104 @@ function resizeMap() {
   yandexMap?.container.fitToViewport();
 }
 
-function closePreview(restoreFocus = false) {
-  preview.hidden = true;
-  preview.replaceChildren();
-  selected = null;
-  resizeMap();
-  if (map) {
-    for (const marker of markers.getLayers()) {
-      marker.getElement()?.classList.remove('is-selected');
-    }
-    if (restoreFocus) {
-      const markerElement = lastMarker?.getElement();
-      if (markerElement?.isConnected) markerElement.focus();
-      else map.getContainer().focus();
-    }
-  } else if (restoreFocus && yandexMap) {
-    byId('map').focus();
-  }
-  lastMarker = null;
+const markerPreview = node('a', 'geography-marker-preview');
+const markerPreviewFallback = 'img/geography-facade-placeholder.jpg';
+let markerPreviewCloseTimer;
+markerPreview.hidden = true;
+document.body.append(markerPreview);
+
+function hideMarkerPreview() {
+  clearTimeout(markerPreviewCloseTimer);
+  markerPreview.hidden = true;
 }
 
-function projectFacts(project) {
-  const list = node('dl', 'geography-preview__facts');
-  const facts = [{ label: 'Локация', parts: [project.address || project.location] }, ...(project.facts || [])];
-
-  for (const { label, parts } of facts) {
-    const row = node('div');
-    const value = node('dd');
-    for (const part of parts) {
-      if (typeof part === 'string') value.append(part);
-      else {
-        const link = node('a', 'fs-link', part.text);
-        link.href = part.href;
-        value.append(link);
-      }
-    }
-    row.append(node('dt', '', label + ': '), value);
-    list.append(row);
-  }
-  return list;
+function scheduleMarkerPreviewClose() {
+  clearTimeout(markerPreviewCloseTimer);
+  markerPreviewCloseTimer = setTimeout(() => {
+    if (!markerPreview.matches(':hover, :focus-within')) hideMarkerPreview();
+  }, 350);
 }
 
-function openPreview(project, marker) {
-  zoomedCluster = new Set();
-  closePreview();
-  selected = project;
-  lastMarker = marker;
-  const card = node('div', 'geography-preview__card');
-  const close = node('button', 'geography-preview__close', '×');
-  close.type = 'button';
-  close.setAttribute('aria-label', 'Закрыть карточку проекта');
-  close.addEventListener('click', () => closePreview(true));
-  const body = node('div', 'geography-preview__body');
-  body.append(node('h2', '', project.title), projectFacts(project));
-  if (project.href) {
-    const link = node('a', 'category-systems__more geography-preview__link', 'О проекте');
-    link.href = project.href;
-    body.append(link);
-  }
+function showMarkerPreview(project, x, y) {
+  clearTimeout(markerPreviewCloseTimer);
+  if (project.href) markerPreview.href = project.href;
+  else markerPreview.removeAttribute('href');
+
+  const copy = node('div', 'geography-marker-preview__copy');
+  copy.append(node('strong', '', project.title), node('span', '', project.address || project.location));
+  const photo = projectPhoto(project.image ? project : { image: markerPreviewFallback }, true);
   if (project.image) {
-    const photo = projectPhoto(project, true);
-    photo.className = 'geography-preview__image';
-    card.append(photo);
+    photo.addEventListener('error', () => {
+      photo.style.removeProperty('object-position');
+      photo.src = markerPreviewFallback;
+    }, { once: true });
   }
-  card.append(body, close);
-  preview.append(card);
-  preview.hidden = false;
-  marker?.getElement()?.classList.add('is-selected');
-  resizeMap();
-  if (map) map.panTo(project.coordinates, { animate: false });
-  else yandexMap.setCenter(project.coordinates, undefined, { duration: 0 });
-  close.focus({ preventScroll: true });
-  if (!desktop.matches) preview.scrollIntoView({ block: 'start' });
+
+  markerPreview.replaceChildren(photo, copy);
+  markerPreview.hidden = false;
+  const { width, height } = markerPreview.getBoundingClientRect();
+  markerPreview.style.left = Math.max(8, Math.min(x - width / 2, innerWidth - width - 8)) + 'px';
+  markerPreview.style.top = Math.max(8, y - height - 24) + 'px';
+
+  markerPreview.getAnimations().forEach(animation => animation.cancel());
+  markerPreview.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: 320,
+    easing: 'ease-in-out'
+  });
 }
 
-function showCluster(members, marker) {
-  closePreview();
-  lastMarker = marker;
-  const card = node('div', 'geography-preview__card');
-  const body = node('div', 'geography-preview__body');
-  body.append(node('h2', '', 'Объекты на этой отметке'));
-  const close = node('button', 'geography-preview__close', '×');
-  close.type = 'button';
-  close.setAttribute('aria-label', 'Закрыть список объектов');
-  close.addEventListener('click', () => closePreview(true));
-  const buttons = node('div', 'geography-cluster-list');
-  for (const project of members) {
-    const button = node('button', 'category-systems__more', project.title);
-    button.type = 'button';
-    button.addEventListener('click', () => openPreview(project, marker));
-    buttons.append(button);
-  }
-  body.append(buttons);
-  card.append(body, close);
-  preview.append(card);
-  preview.hidden = false;
-  resizeMap();
-  if (marker) map.panTo(marker.getLatLng(), { animate: false });
-  close.focus({ preventScroll: true });
-  if (!desktop.matches) preview.scrollIntoView({ block: 'start' });
-}
+markerPreview.addEventListener('mouseenter', () => clearTimeout(markerPreviewCloseTimer));
+markerPreview.addEventListener('mouseleave', scheduleMarkerPreviewClose);
+markerPreview.addEventListener('blur', scheduleMarkerPreviewClose);
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !markerPreview.hidden) hideMarkerPreview();
+});
+addEventListener('scroll', hideMarkerPreview, { passive: true });
+addEventListener('resize', hideMarkerPreview);
 
 function revealOnClick(members) {
   return members.length <= clusterRevealLimit || members.some(project => zoomedCluster.has(project.id));
 }
 
-function pointsOverlap(pixels) {
-  return pixels.some(([x, y], index) =>
-    pixels.slice(0, index).some(([otherX, otherY]) => Math.hypot(x - otherX, y - otherY) < 22));
+function separatePointOffsets(points) {
+  const placed = [];
+  const minDistance = 48;
+  const isOccupied = (x, y) => placed.some(([otherX, otherY]) =>
+    Math.hypot(x - otherX, y - otherY) < minDistance);
+
+  return points.map(([x, y]) => {
+    let dx = 0;
+    let dy = 0;
+    // Offsets are in screen pixels, so the project coordinates stay intact.
+    for (let ring = 1; isOccupied(x + dx, y + dy); ring += 1) {
+      const positions = ring * 6;
+      const radius = ring * 50;
+      for (let position = 0; position < positions; position += 1) {
+        const angle = 2 * Math.PI * position / positions;
+        dx = Math.round(radius * Math.cos(angle));
+        dy = Math.round(radius * Math.sin(angle));
+        if (!isOccupied(x + dx, y + dy)) break;
+      }
+    }
+    placed.push([x + dx, y + dy]);
+    return [dx, dy];
+  });
 }
 
 function openLeafletCluster(members, marker, bounds) {
-  if (bounds.getSouthWest().equals(bounds.getNorthEast())) {
-    zoomedCluster = new Set();
-    showCluster(members, marker);
-    return;
-  }
-
-  const reveal = revealOnClick(members) || map.getZoom() >= map.getMaxZoom();
+  const currentZoom = map.getZoom();
+  const sameLocation = bounds.getSouthWest().equals(bounds.getNorthEast());
+  const reveal = sameLocation || revealOnClick(members) || currentZoom >= map.getMaxZoom();
   const projectIds = new Set(members.map(project => project.id));
   const restoreFocus = document.activeElement === marker.getElement();
-  const currentZoom = map.getZoom();
-  const fitZoom = map.getBoundsZoom(bounds, false, L.point(96, 96));
+  const fitZoom = sameLocation ? currentZoom : map.getBoundsZoom(bounds, false, L.point(96, 96));
   const zoom = Math.min(map.getMaxZoom(), Math.max(currentZoom + (reveal ? 0 : 1), fitZoom));
   zoomedCluster = reveal ? new Set() : projectIds;
   if (reveal) revealedProjects = projectIds;
-  closePreview();
+  hideMarkerPreview();
   map.setView(bounds.getCenter(), zoom, { animate: false });
   if (zoom === currentZoom) renderMarkers();
 
-  if (reveal) {
-    const pixels = members.map(({ coordinates }) => {
-      const { x, y } = map.project(coordinates);
-      return [x, y];
-    });
-    if (pointsOverlap(pixels)) {
-      showCluster(members);
-      return;
-    }
-  }
   if (restoreFocus) {
     const firstVisible = markers.getLayers().find(pin => map.getBounds().contains(pin.getLatLng()));
     (firstVisible?.getElement() || map.getContainer()).focus({ preventScroll: true });
@@ -367,17 +322,24 @@ function renderMarkers() {
     else groups.push({ pixel, projects: [project] });
   }
 
+  const offsets = separatePointOffsets(singlePoints.map(({ projects: [project] }) => {
+    const { x, y } = map.project(project.coordinates);
+    return [x, y];
+  }));
+  const offsetById = new Map(singlePoints.map(({ projects: [project] }, index) => [project.id, offsets[index]]));
+
   for (const { projects: members } of [...groups, ...singlePoints]) {
     const first = members[0];
     const cluster = members.length > 1;
     const bounds = L.latLngBounds(members.map(project => project.coordinates));
     const label = cluster ? 'Показать объекты, ' + members.length : first.title;
+    const [dx, dy] = offsetById.get(first.id) || [0, 0];
     const icon = L.divIcon({
       className: 'geography-marker',
       html: cluster ? '<span class="geography-marker__cluster">' + members.length + '</span>'
         : '<span class="geography-marker__dot"></span>',
       iconSize: [44, 44],
-      iconAnchor: [22, 22]
+      iconAnchor: [22 - dx, 22 - dy]
     });
     const marker = L.marker(bounds.getCenter(), { icon, title: label });
     marker.addTo(markers);
@@ -389,18 +351,18 @@ function renderMarkers() {
       event.stopPropagation();
       markerElement.click();
     });
-    if (!cluster && filtered.length === 1) {
-      const locality = node('span', '', first.places[0] || first.location);
-      marker.bindTooltip(locality, {
-        permanent: true, direction: 'top', offset: [0, -14], className: 'geography-marker-label'
-      });
-    }
-    if (members.includes(selected)) {
-      marker.getElement().classList.add('is-selected');
-      lastMarker = marker;
+    if (!cluster) {
+      const show = () => {
+        const rect = markerElement.getBoundingClientRect();
+        showMarkerPreview(first, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      };
+      markerElement.addEventListener('mouseenter', show);
+      markerElement.addEventListener('focus', show);
+      markerElement.addEventListener('mouseleave', scheduleMarkerPreviewClose);
+      markerElement.addEventListener('blur', scheduleMarkerPreviewClose);
     }
     marker.on('click', () => {
-      if (!cluster) openPreview(first, marker);
+      if (!cluster) location.assign(first.href);
       else openLeafletCluster(members, marker, bounds);
     });
   }
@@ -472,12 +434,29 @@ function loadYandexApi(key) {
 
 function renderYandexProjects() {
   const api = window.ymaps;
+  const markerLayout = api.templateLayoutFactory.createClass(
+    '<span class="geography-marker geography-marker--yandex" data-project-id="{{ properties.project.id }}"><span class="geography-marker__dot"></span></span>'
+  );
   const placemarks = filtered.map(project => {
     const placemark = new api.Placemark(project.coordinates, { project }, {
-      preset: 'islands#redDotIcon',
+      iconLayout: markerLayout,
+      iconOffset: [-22, -22],
+      iconShape: { type: 'Circle', coordinates: [22, 22], radius: 20 },
       openBalloonOnClick: false
     });
-    placemark.events.add('click', () => openPreview(project));
+    const markerElement = () => byId('map').querySelector('.geography-marker[data-project-id="' + CSS.escape(project.id) + '"]');
+    placemark.events.add('mouseenter', () => {
+      const marker = markerElement();
+      if (!marker) return;
+      marker.classList.add('is-hovered');
+      const rect = marker.getBoundingClientRect();
+      showMarkerPreview(project, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+    placemark.events.add('mouseleave', () => {
+      markerElement()?.classList.remove('is-hovered');
+      scheduleMarkerPreviewClose();
+    });
+    placemark.events.add('click', () => location.assign(project.href));
     return placemark;
   });
   yandexPoints.removeAll();
@@ -490,45 +469,51 @@ function renderYandexProjects() {
   }
 }
 
+function separateYandexPoints() {
+  const placemarks = yandexPoints.toArray();
+  if (!placemarks.length) return;
+  const projection = yandexMap.options.get('projection');
+  const zoom = yandexMap.getZoom();
+  const offsets = separatePointOffsets(placemarks.map(placemark =>
+    projection.toGlobalPixels(placemark.geometry.getCoordinates(), zoom)));
+  placemarks.forEach((placemark, index) => {
+    const [dx, dy] = offsets[index];
+    placemark.options.set('iconOffset', [dx - 22, dy - 22]);
+  });
+}
+
+function revealYandexPoints(placemarks) {
+  const previousPoints = yandexPoints.toArray();
+  yandexPoints.removeAll();
+  for (const point of previousPoints) point.options.set('iconOffset', [-22, -22]);
+  if (previousPoints.length) yandexClusters.add(previousPoints);
+  yandexClusters.remove(placemarks);
+  for (const placemark of placemarks) yandexPoints.add(placemark);
+  separateYandexPoints();
+}
+
 async function openYandexCluster(cluster) {
   const placemarks = cluster.getGeoObjects();
   const members = placemarks.map(placemark => placemark.properties.get('project'));
   const bounds = cluster.getBounds();
   const center = cluster.geometry.getCoordinates();
   const [start, end] = bounds;
-  if (start[0] === end[0] && start[1] === end[1]) {
-    zoomedCluster = new Set();
-    showCluster(members);
-    return;
-  }
-
+  const sameLocation = start[0] === end[0] && start[1] === end[1];
   const currentZoom = yandexMap.getZoom();
-  const reveal = revealOnClick(members) || currentZoom >= 18;
+  const reveal = sameLocation || revealOnClick(members) || currentZoom >= 18;
   const activeCluster = reveal ? new Set() : new Set(members.map(project => project.id));
   zoomedCluster = activeCluster;
-  closePreview();
-  if (reveal) {
-    const previousPoints = yandexPoints.toArray();
-    yandexPoints.removeAll();
-    if (previousPoints.length) yandexClusters.add(previousPoints);
-    yandexClusters.remove(placemarks);
-    for (const placemark of placemarks) yandexPoints.add(placemark);
-  }
+  hideMarkerPreview();
+  if (reveal) revealYandexPoints(placemarks);
+  if (sameLocation) return;
 
   try {
     await yandexMap.setBounds(bounds, { zoomMargin: 48, duration: 0 });
     if (zoomedCluster !== activeCluster) return;
     const zoom = Math.max(currentZoom + (reveal ? 0 : 1), yandexMap.getZoom());
     if (zoom > yandexMap.getZoom()) await yandexMap.setCenter(center, zoom, { duration: 0 });
-    if (zoomedCluster !== activeCluster) return;
-
-    if (reveal) {
-      const projection = yandexMap.options.get('projection');
-      const pixels = members.map(project => projection.toGlobalPixels(project.coordinates, yandexMap.getZoom()));
-      if (pointsOverlap(pixels)) showCluster(members);
-    }
-  } catch (error) {
-    if (zoomedCluster === activeCluster) showCluster(members);
+  } catch {
+    if (!reveal && zoomedCluster === activeCluster) revealYandexPoints(placemarks);
   }
 }
 
@@ -550,6 +535,9 @@ async function loadYandexMap(key) {
   yandexPoints = new api.GeoObjectCollection();
   yandexMap.geoObjects.add(yandexClusters);
   yandexMap.geoObjects.add(yandexPoints);
+  yandexMap.events.add('boundschange', event => {
+    if (event.get('oldZoom') !== event.get('newZoom')) separateYandexPoints();
+  });
   new ResizeObserver(() => {
     if (!mapView.hidden) resizeMap();
   }).observe(container);
@@ -647,7 +635,7 @@ function applyFilters(writeState = true) {
   empty.hidden = filtered.length > 0;
   zoomedCluster = new Set();
   revealedProjects = new Set();
-  closePreview();
+  hideMarkerPreview();
   mapDirty = true;
   renderResults();
   if (writeState) saveState();
@@ -696,9 +684,6 @@ async function start() {
   };
   reset.addEventListener('click', clear);
   empty.querySelector('button')?.addEventListener('click', clear);
-  preview.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closePreview(true);
-  });
   applyFilters(false);
 }
 
