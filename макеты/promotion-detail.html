@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="category-production.css">
   <link rel="stylesheet" href="news.css?v=20261209-page-intro">
   <link rel="stylesheet" href="news-detail.css?v=20261210-editorial-width">
-  <link rel="stylesheet" href="promotion-detail.css?v=registration-field-spacing-caption">
+  <link rel="stylesheet" href="promotion-detail.css?v=registration-phone-picker">
   <link rel="stylesheet" href="бренд.css?v=20261216-registration-kit">
 </head>
 <body class="projects-page news-page news-detail-page" id="top">
@@ -81,7 +81,23 @@
         <form class="category-form__form" method="post" aria-labelledby="registration-title" aria-describedby="registration-description">
           <label class="category-form__field"><span class="visually-hidden">Фамилия, имя и отчество</span><input type="text" name="name" required placeholder="Фамилия, имя и отчество" autocomplete="name"></label>
           <label class="category-form__field"><span class="visually-hidden">Название компании</span><input type="text" name="company" required placeholder="Название компании" autocomplete="organization"></label>
-          <label class="category-form__field"><span class="visually-hidden">Телефон</span><input type="tel" name="phone" data-international-phone required placeholder="Телефон с кодом страны" autocomplete="tel"></label>
+          <div class="promotion-registration__phone">
+            <div class="category-form__field promotion-registration__country">
+              <label class="visually-hidden" for="registration-phone-country">Страна и телефонный код</label>
+              <select id="registration-phone-country" autocomplete="tel-country-code">
+                <option value="+7">Россия (+7)</option>
+                <option value="+375">Беларусь (+375)</option>
+              </select>
+              <details class="promotion-phone-country" id="registration-phone-picker" hidden>
+                <summary>+7</summary>
+                <div class="promotion-phone-country__options" role="group" aria-label="Телефонный код страны"></div>
+              </details>
+            </div>
+            <label class="category-form__field promotion-registration__number">
+              <span class="visually-hidden">Телефон</span>
+              <input type="tel" name="phone" data-phone-country="registration-phone-country" required placeholder="+7 (999) 123-45-67" autocomplete="tel">
+            </label>
+          </div>
           <label class="category-form__field"><span class="visually-hidden">Эл. почта</span><input type="email" name="email" placeholder="Эл. почта" autocomplete="email" required></label>
           <label class="category-form__field"><span class="visually-hidden">Комментарий (необязательно)</span><textarea name="comment" rows="2" placeholder="Комментарий (необязательно)"></textarea></label>
           <label class="category-form__agree"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://frontside.ru/privacy/" target="_blank" rel="noopener">Политикой конфиденциальности и обработки персональных данных</a></span></label>
@@ -111,26 +127,89 @@
     <div class="container footer__bottom"><span>© 2001–2026 Frontside</span><a href="requisites.html">Реквизиты</a><a href="https://frontside.ru/privacy/">Политика конфиденциальности</a><a href="https://frontside.ru/cookie/">Об&nbsp;использовании Cookie</a><a href="#top" aria-label="Наверх"><svg class="fs-arrow fs-arrow--up" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></a></div>
   </footer>
   <script src="form-modal.js"></script>
-  <script src="phone-mask.js?v=international"></script>
+  <script src="phone-mask.js?v=country-select"></script>
   <script>
     const registration = document.querySelector('#registration-form form');
     const phone = registration.elements.namedItem('phone');
+    const country = document.getElementById(phone.dataset.phoneCountry);
+    const picker = document.getElementById('registration-phone-picker');
+    const trigger = picker.querySelector('summary');
+    const options = [...country.options].map(option => {
+      const choice = document.createElement('button');
+      choice.type = 'button';
+      choice.className = 'promotion-phone-country__option';
+      choice.textContent = option.textContent;
+      choice.value = option.value;
+      choice.addEventListener('click', () => {
+        if (country.value !== choice.value) {
+          country.value = choice.value;
+          country.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        closePicker(true);
+      });
+      return choice;
+    });
+    picker.querySelector('.promotion-phone-country__options').append(...options);
+
+    function syncPicker() {
+      trigger.textContent = country.value;
+      trigger.setAttribute('aria-label', 'Страна и телефонный код: ' + country.selectedOptions[0].textContent);
+      options.forEach(option => option.setAttribute('aria-pressed', String(option.value === country.value)));
+    }
+
+    function closePicker(restoreFocus = false) {
+      picker.open = false;
+      if (restoreFocus) trigger.focus();
+    }
+
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.open) {
+        event.preventDefault();
+        closePicker(true);
+        return;
+      }
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      picker.open = true;
+      const current = options.indexOf(document.activeElement);
+      let next = options.findIndex(option => option.value === country.value);
+      if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = options.length - 1;
+      else if (current >= 0) {
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        next = (current + step + options.length) % options.length;
+      }
+      options[next].focus();
+    });
+    picker.addEventListener('focusout', event => {
+      if (picker.open && !picker.contains(event.relatedTarget)) closePicker();
+    });
+    document.addEventListener('click', event => {
+      if (picker.open && !picker.contains(event.target)) closePicker();
+    });
+    country.addEventListener('change', syncPicker);
+    phone.addEventListener('input', syncPicker);
+    syncPicker();
+    country.hidden = true;
+    picker.hidden = false;
+    picker.parentElement.classList.add('is-compact');
 
     function normalizedPhone() {
-      const entered = phone.value.trim().replace(/[\s().-]/g, '');
-      return /^[78]\d{10}$/.test(entered) ? '+7' + entered.slice(1) : entered;
+      return phone.value.trim().replace(/[^+\d]/g, '');
     }
 
     function validatePhone() {
-      const number = normalizedPhone();
-      const isValid = number.startsWith('+375') ? /^\+375\d{9}$/.test(number)
-        : number.startsWith('+7') ? /^\+7\d{10}$/.test(number)
-        : /^\+[1-9]\d{6,14}$/.test(number);
-      phone.setCustomValidity(!phone.value || isValid ? '' : 'Укажите полный телефон с кодом страны, например +375 или +7.');
+      const format = country.value === '+375' ? /^\+375\d{9}$/ : /^\+7\d{10}$/;
+      const message = phone.value && !format.test(normalizedPhone())
+        ? 'Введите полный номер в формате ' + phone.placeholder + '.'
+        : '';
+      phone.setCustomValidity(message);
     }
 
     phone.addEventListener('input', validatePhone);
     phone.addEventListener('change', validatePhone);
+    phone.addEventListener('blur', validatePhone);
+    country.addEventListener('change', validatePhone);
     registration.addEventListener('formdata', event => {
       event.formData.set(phone.name, normalizedPhone());
     });

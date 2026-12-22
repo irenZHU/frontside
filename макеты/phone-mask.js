@@ -1,31 +1,64 @@
-// Маска телефона для форм обратной связи: +7 (999) 123-45-67.
-// В фокусе поле сразу показывает «+7 (»; ввод 8 или 7 в начале считается кодом страны; пустая маска при уходе стирается.
+// Маска телефона для форм. Если есть список стран, код и формат берутся из него.
 (() => {
-  const format = digits => {
-    const d = digits.slice(0, 10);
-    let out = "+7 (" + d.slice(0, 3);
-    if (d.length > 3) out += ") " + d.slice(3, 6);   // разделитель появляется вместе со следующей цифрой
-    if (d.length > 6) out += "-" + d.slice(6, 8);
-    if (d.length > 8) out += "-" + d.slice(8, 10);
+  const formats = {
+    "+7": { areaLength: 3, length: 10, example: "+7 (999) 123-45-67" },
+    "+375": { areaLength: 2, length: 9, example: "+375 (29) 123-45-67" }
+  };
+
+  const format = (digits, code) => {
+    const { areaLength, length } = formats[code];
+    const local = digits.slice(0, length);
+    const subscriber = local.slice(areaLength);
+    let out = code + " (" + local.slice(0, areaLength);
+    if (subscriber) out += ") " + subscriber.slice(0, 3);
+    if (subscriber.length > 3) out += "-" + subscriber.slice(3, 5);
+    if (subscriber.length > 5) out += "-" + subscriber.slice(5, 7);
     return out;
   };
-  const digitsOf = value => {
-    let d = value.trim().replace(/^\+7/, "").replace(/\D/g, "");   // префикс маски — не цифры номера
-    if (/^[78]/.test(d) && d.length === 11) d = d.slice(1);          // вставили номер целиком: 8… или 7…
-    return d;
+
+  const digitsOf = (value, code) => {
+    const entered = value.trim();
+    const national = entered.startsWith(code) ? entered.slice(code.length) : entered;
+    const digits = national.replace(/\D/g, "");
+    if (code === "+7" && /^[78]\d{10}$/.test(digits)) return digits.slice(1);
+    if (code === "+375" && /^375\d{9}$/.test(digits)) return digits.slice(3);
+    return digits;
   };
+
   document.querySelectorAll('input[type="tel"]:not([data-international-phone])').forEach(input => {
-    input.placeholder = "Телефон";
+    const country = document.getElementById(input.dataset.phoneCountry || "");
+    const code = () => country?.value || "+7";
+    const updatePlaceholder = () => {
+      input.placeholder = country ? formats[code()].example : "Телефон";
+    };
+    let previousDigits = "";
+
+    updatePlaceholder();
     input.setAttribute("inputmode", "tel");
-    input.addEventListener("focus", () => { if (!input.value) input.value = "+7 ("; });
-    input.addEventListener("blur", () => { if (!digitsOf(input.value)) input.value = ""; });
-    let prev = "";
-    input.addEventListener("input", e => {
-      let d = digitsOf(input.value);
-      // стёрли разделитель («)», пробел, дефис) — стираем и цифру перед ним, иначе маска вернёт его на место
-      if (e.inputType === "deleteContentBackward" && d === prev) d = d.slice(0, -1);
-      input.value = d ? format(d) : "+7 (";
-      prev = d;
+    input.addEventListener("focus", () => { if (!input.value) input.value = format("", code()); });
+    input.addEventListener("blur", () => { if (!digitsOf(input.value, code())) input.value = ""; });
+    country?.addEventListener("change", () => {
+      previousDigits = "";
+      updatePlaceholder();
+      input.value = format("", code());
+    });
+
+    input.addEventListener("input", event => {
+      const entered = input.value.trim();
+      if (country && entered.startsWith("+")) {
+        const enteredCode = Object.keys(formats).find(prefix => entered.startsWith(prefix));
+        if (!enteredCode) return;
+        country.value = enteredCode;
+        updatePlaceholder();
+      }
+
+      let digits = digitsOf(input.value, code()).slice(0, formats[code()].length);
+      // При удалении разделителя удаляется предыдущая цифра.
+      if (event.inputType === "deleteContentBackward" && digits === previousDigits) {
+        digits = digits.slice(0, -1);
+      }
+      input.value = format(digits, code());
+      previousDigits = digits;
     });
   });
 })();

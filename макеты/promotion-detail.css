@@ -122,8 +122,125 @@
   background: transparent;
 }
 
-.promotion-registration .category-form__field + .category-form__field {
+.promotion-registration .category-form__form > :is(.category-form__field, .promotion-registration__phone)
+  + :is(.category-form__field, .promotion-registration__phone) {
   margin-block-start: var(--space-8);
+}
+
+.promotion-registration__phone {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-12);
+  row-gap: var(--space-16);
+}
+
+.promotion-registration__country {
+  flex: 1 1 126px;
+  min-width: 0;
+}
+
+.promotion-registration__country.is-compact {
+  flex: 0 0 72px;
+}
+
+.promotion-registration__country select {
+  font-size: var(--fs-ui);
+}
+
+.promotion-phone-country {
+  position: relative;
+  color: var(--color-text-primary);
+}
+
+.promotion-phone-country summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding-inline-end: var(--space-8);
+  border-block-end: 1px solid var(--brand-grey);
+  font: 500 var(--fs-body)/var(--lh-body) var(--font-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.promotion-phone-country summary::-webkit-details-marker {
+  display: none;
+}
+
+.promotion-phone-country summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.promotion-phone-country[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.promotion-phone-country[open] summary,
+.promotion-phone-country summary:hover {
+  border-block-end-color: var(--color-text-primary);
+}
+
+.promotion-phone-country__options {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: calc(100% + var(--space-4));
+  inset-inline-start: 0;
+  width: max-content;
+  min-width: 184px;
+  padding-block: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-surface-base);
+}
+
+.promotion-phone-country__option {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-32);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: 500 var(--fs-ui)/var(--lh-ui) var(--font-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.promotion-phone-country__option:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: var(--color-control-default);
+}
+
+.promotion-phone-country__option[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-12);
+  width: 6px;
+  height: 10px;
+  border: solid var(--color-text-accent);
+  border-width: 0 1px 1px 0;
+  transform: translateY(-60%) rotate(45deg);
+}
+
+.promotion-phone-country :is(summary, button):focus-visible {
+  outline: 2px solid var(--color-action-primary);
+  outline-offset: -2px;
+}
+
+.promotion-registration__number {
+  flex: 2 1 152px;
+  min-width: 0;
+}
+
+.promotion-registration__phone :is(select, input) {
+  min-height: 44px;
 }
 
 .promotion-registration .category-form__submit:focus-visible {
