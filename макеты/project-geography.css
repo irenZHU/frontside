@@ -232,10 +232,10 @@
 
 .geography-marker__dot::before {
   content: "";
-  width: 24px;
-  height: 31px;
+  width: 28px;
+  height: 28px;
   background: var(--color-surface-base);
-  mask: url("img/logo.png") center / contain no-repeat;
+  mask: url("img/geography-building-icon.png?v=warehouse") center / contain no-repeat;
 }
 
 .geography-marker__cluster {
