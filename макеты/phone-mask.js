@@ -1,15 +1,15 @@
 // Маска телефона для форм. Если есть список стран, код и формат берутся из него.
 (() => {
   const formats = {
-    "+7": { areaLength: 3, length: 10, example: "+7 (999) 123-45-67" },
-    "+375": { areaLength: 2, length: 9, example: "+375 (29) 123-45-67" }
+    "+7": { areaLength: 3, length: 10, example: "(999) 123-45-67" },
+    "+375": { areaLength: 2, length: 9, example: "(29) 123-45-67" }
   };
 
   const format = (digits, code) => {
     const { areaLength, length } = formats[code];
     const local = digits.slice(0, length);
     const subscriber = local.slice(areaLength);
-    let out = code + " (" + local.slice(0, areaLength);
+    let out = "(" + local.slice(0, areaLength);
     if (subscriber) out += ") " + subscriber.slice(0, 3);
     if (subscriber.length > 3) out += "-" + subscriber.slice(3, 5);
     if (subscriber.length > 5) out += "-" + subscriber.slice(5, 7);
@@ -31,16 +31,20 @@
     const updatePlaceholder = () => {
       input.placeholder = country ? formats[code()].example : "Телефон";
     };
+    const displayNumber = digits => {
+      if (!country) return code() + " " + format(digits, code());
+      return digits ? format(digits, code()) : "";
+    };
     let previousDigits = "";
 
     updatePlaceholder();
     input.setAttribute("inputmode", "tel");
-    input.addEventListener("focus", () => { if (!input.value) input.value = format("", code()); });
+    input.addEventListener("focus", () => { if (!input.value) input.value = displayNumber(""); });
     input.addEventListener("blur", () => { if (!digitsOf(input.value, code())) input.value = ""; });
     country?.addEventListener("change", () => {
       previousDigits = "";
       updatePlaceholder();
-      input.value = format("", code());
+      input.value = "";
     });
 
     input.addEventListener("input", event => {
@@ -57,7 +61,7 @@
       if (event.inputType === "deleteContentBackward" && digits === previousDigits) {
         digits = digits.slice(0, -1);
       }
-      input.value = format(digits, code());
+      input.value = displayNumber(digits);
       previousDigits = digits;
     });
   });
