@@ -41,10 +41,10 @@
         <h1 id="news-title">Новости</h1>
         <p>Показываем здания с&nbsp;фасадными системами Frontside, рассказываем о&nbsp;новых технологиях производства панелей и&nbsp;приглашаем на&nbsp;выставки и&nbsp;вебинары.</p>
       </div>
-      <a class="category-all-link news-intro__subscribe" href="https://t.me/Frontside_original" target="_blank" rel="noopener">
+      <button class="category-all-link news-intro__subscribe" type="button" aria-haspopup="dialog" aria-controls="news-subscription">
         <span>Подписаться на новости</span>
         <svg class="fs-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg>
-      </a>
+      </button>
     </section>
     <section class="container news-archive" id="news-archive" tabindex="-1" aria-label="Лента новостей" aria-busy="true">
       <p class="visually-hidden" id="news-count" aria-live="polite" aria-atomic="true"></p>
@@ -74,6 +74,23 @@
     </div>
     <div class="container footer__bottom"><span>© 2001–2026 Frontside</span><a href="https://frontside.ru/about/requisites/">Реквизиты</a><a href="https://frontside.ru/privacy/">Политика конфиденциальности</a><a href="https://frontside.ru/cookie/">Об&nbsp;использовании Cookie</a><a href="#top" aria-label="Наверх"><svg class="fs-arrow fs-arrow--up" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></a></div>
   </footer>
+  <dialog class="form-modal" id="news-subscription" aria-labelledby="news-subscription-title">
+    <button class="form-modal__close" type="button" aria-label="Закрыть">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l14 14M15 1 1 15"/></svg>
+    </button>
+    <div class="form-modal__inner">
+      <div class="category-form__intro"><h2 id="news-subscription-title">Подписаться на&nbsp;новости</h2></div>
+      <form class="category-form__form" method="post" data-subscription-endpoint="">
+        <label class="category-form__field"><span class="visually-hidden">Фамилия, имя и отчество</span><input type="text" name="name" placeholder="Фамилия, имя и отчество" autocomplete="name" required></label>
+        <label class="category-form__field"><span class="visually-hidden">Эл. почта</span><input type="email" name="email" placeholder="Эл. почта" autocomplete="email" aria-describedby="news-subscription-error" required></label>
+        <label class="category-form__agree"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://frontside.ru/privacy/" target="_blank" rel="noopener">Политикой конфиденциальности и обработки персональных данных</a></span></label>
+        <button class="category-form__submit" type="submit"><span>Подписаться</span><svg class="fs-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></button>
+        <p id="news-subscription-error" role="alert" hidden></p>
+      </form>
+      <p class="news-subscription__success" role="status" hidden>Подписка оформлена.</p>
+    </div>
+  </dialog>
+  <script src="news-subscription.js" defer></script>
   <script src="news.js?v=20261208-no-badge" defer></script>
   <script src="form-modal.js"></script>
   <script src="phone-mask.js"></script>

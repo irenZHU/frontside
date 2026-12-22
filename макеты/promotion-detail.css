@@ -105,7 +105,7 @@
 .promotion-registration.category-form::before { content: none; }
 
 .promotion-hero .promotion-registration .category-form__intro {
-  margin-block-end: var(--space-16);
+  margin-block-end: var(--space-24);
   padding: 0;
   border: 0;
   background: transparent;
@@ -120,6 +120,10 @@
 .promotion-hero .promotion-registration .category-form__form {
   padding: 0;
   background: transparent;
+}
+
+.promotion-registration .category-form__field + .category-form__field {
+  margin-block-start: var(--space-8);
 }
 
 .promotion-registration .category-form__submit:focus-visible {

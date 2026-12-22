@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="category-production.css">
   <link rel="stylesheet" href="news.css?v=20261209-page-intro">
   <link rel="stylesheet" href="news-detail.css?v=20261210-editorial-width">
-  <link rel="stylesheet" href="promotion-detail.css?v=20261216-registration-heading">
+  <link rel="stylesheet" href="promotion-detail.css?v=registration-field-spacing-caption">
   <link rel="stylesheet" href="бренд.css?v=20261216-registration-kit">
 </head>
 <body class="projects-page news-page news-detail-page" id="top">
@@ -81,7 +81,7 @@
         <form class="category-form__form" method="post" aria-labelledby="registration-title" aria-describedby="registration-description">
           <label class="category-form__field"><span class="visually-hidden">Фамилия, имя и отчество</span><input type="text" name="name" required placeholder="Фамилия, имя и отчество" autocomplete="name"></label>
           <label class="category-form__field"><span class="visually-hidden">Название компании</span><input type="text" name="company" required placeholder="Название компании" autocomplete="organization"></label>
-          <label class="category-form__field"><span class="visually-hidden">Телефон</span><input type="tel" name="phone" required placeholder="Телефон" autocomplete="tel"></label>
+          <label class="category-form__field"><span class="visually-hidden">Телефон</span><input type="tel" name="phone" data-international-phone required placeholder="Телефон с кодом страны" autocomplete="tel"></label>
           <label class="category-form__field"><span class="visually-hidden">Эл. почта</span><input type="email" name="email" placeholder="Эл. почта" autocomplete="email" required></label>
           <label class="category-form__field"><span class="visually-hidden">Комментарий (необязательно)</span><textarea name="comment" rows="2" placeholder="Комментарий (необязательно)"></textarea></label>
           <label class="category-form__agree"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://frontside.ru/privacy/" target="_blank" rel="noopener">Политикой конфиденциальности и обработки персональных данных</a></span></label>
@@ -111,11 +111,34 @@
     <div class="container footer__bottom"><span>© 2001–2026 Frontside</span><a href="requisites.html">Реквизиты</a><a href="https://frontside.ru/privacy/">Политика конфиденциальности</a><a href="https://frontside.ru/cookie/">Об&nbsp;использовании Cookie</a><a href="#top" aria-label="Наверх"><svg class="fs-arrow fs-arrow--up" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M.4.5 19.1 18.3M2.9 19.2h16.85M18.9 4.3v9.4"/></svg></a></div>
   </footer>
   <script src="form-modal.js"></script>
-  <script src="phone-mask.js"></script>
+  <script src="phone-mask.js?v=international"></script>
   <script>
     const registration = document.querySelector('#registration-form form');
+    const phone = registration.elements.namedItem('phone');
+
+    function normalizedPhone() {
+      const entered = phone.value.trim().replace(/[\s().-]/g, '');
+      return /^[78]\d{10}$/.test(entered) ? '+7' + entered.slice(1) : entered;
+    }
+
+    function validatePhone() {
+      const number = normalizedPhone();
+      const isValid = number.startsWith('+375') ? /^\+375\d{9}$/.test(number)
+        : number.startsWith('+7') ? /^\+7\d{10}$/.test(number)
+        : /^\+[1-9]\d{6,14}$/.test(number);
+      phone.setCustomValidity(!phone.value || isValid ? '' : 'Укажите полный телефон с кодом страны, например +375 или +7.');
+    }
+
+    phone.addEventListener('input', validatePhone);
+    phone.addEventListener('change', validatePhone);
+    registration.addEventListener('formdata', event => {
+      event.formData.set(phone.name, normalizedPhone());
+    });
+
     registration.addEventListener('submit', event => {
       event.preventDefault();
+      validatePhone();
+      if (!registration.reportValidity()) return;
       registration.querySelector('[role="status"]').hidden = false;
     });
   </script>

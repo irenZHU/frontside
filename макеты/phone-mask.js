@@ -14,7 +14,7 @@
     if (/^[78]/.test(d) && d.length === 11) d = d.slice(1);          // вставили номер целиком: 8… или 7…
     return d;
   };
-  document.querySelectorAll('input[type="tel"]').forEach(input => {
+  document.querySelectorAll('input[type="tel"]:not([data-international-phone])').forEach(input => {
     input.placeholder = "Телефон";
     input.setAttribute("inputmode", "tel");
     input.addEventListener("focus", () => { if (!input.value) input.value = "+7 ("; });

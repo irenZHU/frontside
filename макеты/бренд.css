@@ -409,7 +409,7 @@ body :not(.project-card__badges > *):not(.selected-filter) { border-radius: 0 !i
 
 /* Единый отступ от хлебных крошек до начала первого экрана — на всех страницах, где крошки стоят над контентом
    (каталог проектов, подкатегория, карточка проекта). На категории и решении крошки лежат на фото первого экрана */
-:root { --crumbs-gap: 64px; }
+:root { --crumbs-gap: 56px; }
 .projects-page .solutions,
 .projects-page .project-hero,
 .projects-page .articles-intro { padding-top: var(--crumbs-gap); }
@@ -1590,6 +1590,16 @@ body.has-site-menu::before { content: ""; position: fixed; inset: var(--header-h
   .catalog-page--compact-projects #projects { padding-top: var(--space-64); }
 }
 
+@media (min-width: 1280px) and (max-width: 1600px) {
+  .catalog-page #solutions { padding-bottom: 70px; }
+  .catalog-page:not(.catalog-page--compact-projects) #projects { padding-top: 70px; }
+}
+
+@media (min-width: 1601px) {
+  .catalog-page #solutions { padding-bottom: 80px; }
+  .catalog-page:not(.catalog-page--compact-projects) #projects { padding-top: 80px; }
+}
+
 /* Категория, 1440: при смене фона по 100 px с каждой стороны; на одном фоне — 100 px суммарно. */
 @media (min-width: 1280px) and (max-width: 1600px) {
   .production-page { --category-systems-gap: var(--space-section); }
@@ -1740,4 +1750,20 @@ body.projects-page main :is(h1 + p, .solutions__head > p) {
   .catalog-index-page .catalog-section:last-child { padding-bottom: var(--space-section-surface); }
   .projects-page .category-form { padding-top: var(--space-section-surface); }
   .premium-page .premium-process { padding-bottom: var(--space-section-surface); }
+}
+
+/* На десктопе отсчитываем интервал до H1, включая место для надзаголовка. */
+@media (min-width: 768px) {
+  .projects-page .category-hero .category-hero__content {
+    position: relative;
+    inset: auto;
+    margin: var(--crumbs-gap) auto 0;
+    translate: none;
+  }
+
+  .projects-page.subcategory-page .subcat-intro .category-intro__grid {
+    margin-top: calc(var(--crumbs-gap) - var(--lh-ui) - var(--space-12));
+  }
+
+  .requisites-page .requisites__heading { align-items: start; }
 }
