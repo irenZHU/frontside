@@ -12,11 +12,25 @@
   padding-top: 40px;
 }
 
-/* Галерея: два вертикальных кадра рядом, затем один во всю ширину — и так далее */
-.project-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-.project-gallery__item { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft); }
-.project-gallery__item--wide { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
-.project-gallery__item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 768px) {
+  .projects-page.project-page .project-hero {
+    --crumbs-gap: 56px;
+    padding-top: calc(var(--crumbs-gap) - var(--lh-ui) - var(--space-12) - var(--space-8));
+  }
+}
+
+/* В левой колонке каждый кадр занимает отдельную строку. */
+.project-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+.project-gallery__item { margin: 0; overflow: hidden; background: var(--soft); }
+.project-gallery__item img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 767px) {
+  .project-gallery__item img { height: 100%; object-fit: cover; }
+}
 
 /* Информация закреплена под шапкой, пока листаются фото */
 .project-info { position: sticky; top: var(--header-height); }
@@ -59,6 +73,10 @@
 .project-page .project-related .projects__head { padding-bottom: 40px; }
 /* Карточки — как на странице категории: 4 в ряд */
 .project-page .project-related .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.project-page .project-related .project-card__details {
+  margin-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-border-default);
+}
 
 /* ---------- Узкие экраны ---------- */
 @media (max-width: 1180px) {
